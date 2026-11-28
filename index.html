@@ -3,1523 +3,615 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>م. لطفي علي مؤمن | منصة ومكتب نيو فيوتشر للخدمات الهندسية والمساحية</title>
-    <meta name="description" content="الموقع الرسمي للمهندس لطفي علي سالم مؤمن - مهندس مدني واستشاري مساحة ميداني بخبرة +8 سنوات في مشاريع الطرق والبنية التحتية والإنشاءات، ومؤسس منصة نيو فيوتشر الهندسية.">
+    <title>نيو فيوتشر | م. لطفي علي مؤمن — دقة الهندسة الميدانية وذكاء التقنية الحديثة</title>
+    <meta name="description" content="المنصة الرسمية للمهندس لطفي علي مؤمن (نيو فيوتشر): خدمات هندسية ومساحية وإشراف وتصميم إنشائي بخبرة +8 سنوات، وبناء أنظمة أتمتة محلية بالذكاء الاصطناعي بدون إنترنت.">
+    <meta name="theme-color" content="#040B1A">
+    <link rel="canonical" href="https://alotfez-lgtm.github.io/newfuture/">
+    <link rel="icon" type="image/png" href="logo.png">
+
+    <!-- Open Graph / Social Media Card -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://alotfez-lgtm.github.io/newfuture/">
+    <meta property="og:title" content="نيو فيوتشر | م. لطفي علي مؤمن — دقة الهندسة الميدانية وذكاء التقنية الحديثة">
+    <meta property="og:description" content="خدمات هندسية ومساحية وإشراف وتصميم إنشائي + أنظمة أتمتة ذكية تعمل بضغطة زر ومختبر الأوامر المجانية.">
+    <meta property="og:image" content="https://alotfez-lgtm.github.io/newfuture/og-cover.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://alotfez-lgtm.github.io/newfuture/og-cover.jpg">
+
+    <!-- Structured Data (SEO JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "name": "م. لطفي علي سالم مؤمن",
+          "alternateName": "Lotfi Ali Salem Momen",
+          "jobTitle": "مهندس مدني واستشاري مساحة ومطوّر أنظمة أتمتة",
+          "url": "https://alotfez-lgtm.github.io/newfuture/",
+          "image": "https://alotfez-lgtm.github.io/newfuture/profile.jpg",
+          "email": "mailto:A.LOTFE.Z@gmail.com",
+          "sameAs": [
+            "https://www.youtube.com/@NewFutureEng",
+            "https://t.me/NewFutureEng",
+            "https://www.facebook.com/lotfi.newfuture",
+            "https://www.instagram.com/lotfi_newfuture",
+            "https://www.tiktok.com/@lotfi_newfuture"
+          ]
+        },
+        {
+          "@type": "ProfessionalService",
+          "name": "نيو فيوتشر | New Future للحلول الهندسية والأتمتة الذكية",
+          "url": "https://alotfez-lgtm.github.io/newfuture/",
+          "logo": "https://alotfez-lgtm.github.io/newfuture/logo.png",
+          "telephone": "+967773725655",
+          "areaServed": "Arab World",
+          "description": "الخدمات الهندسية والمساحية والإشراف والتصميم الإنشائي وبناء أنظمة الأتمتة المحلية بالذكاء الاصطناعي."
+        }
+      ]
+    }
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-dark: #040B1A;
-            --bg-navy: #071630;
-            --bg-card: #0C2144;
-            --bg-card-hover: #102A56;
-            --cyan: #00E5FF;
-            --cyan-glow: rgba(0, 229, 255, 0.35);
-            --amber: #FF8C00;
-            --gold: #E5B842;
-            --gold-glow: rgba(229, 184, 66, 0.3);
-            --text-light: #F8FAFC;
-            --text-muted: #CBD5E1;
-            --border-gold: rgba(229, 184, 66, 0.3);
-            --border-cyan: rgba(0, 229, 255, 0.22);
-            --success: #10B981;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'Cairo', 'Tajawal', sans-serif;
-            background-color: var(--bg-dark);
-            color: var(--text-light);
-            line-height: 1.75;
-            overflow-x: hidden;
-            background-image: 
-                radial-gradient(circle at 10% 15%, rgba(0, 229, 255, 0.06), transparent 35%),
-                radial-gradient(circle at 90% 80%, rgba(229, 184, 66, 0.05), transparent 35%),
-                linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-            background-size: 100% 100%, 100% 100%, 45px 45px, 45px 45px;
-            background-attachment: fixed;
-        }
-
-        ::selection {
-            background: var(--cyan);
-            color: var(--bg-dark);
-        }
-
-        /* Scroll Progress Bar */
-        #scroll-progress {
-            position: fixed;
-            top: 0;
-            right: 0;
-            height: 3px;
-            background: linear-gradient(90deg, var(--cyan), var(--gold), var(--amber));
-            width: 0%;
-            z-index: 2000;
-            box-shadow: 0 0 10px var(--cyan);
-        }
-
-        /* Header / Navbar */
-        header {
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            background: rgba(4, 11, 26, 0.9);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border-bottom: 1px solid var(--border-gold);
-            padding: 0.85rem 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            transition: all 0.3s ease;
-        }
-
-        header.scrolled {
-            padding: 0.6rem 5%;
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            text-decoration: none;
-            color: var(--text-light);
-        }
-
-        .brand-logo {
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            border: 2px solid var(--cyan);
-            background: radial-gradient(circle, #0d2854, var(--bg-dark));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 900;
-            font-size: 1.15rem;
-            color: var(--cyan);
-            box-shadow: 0 0 15px var(--cyan-glow);
-            position: relative;
-        }
-
-        .brand-logo::after {
-            content: '';
-            position: absolute;
-            inset: 3px;
-            border-radius: 50%;
-            border: 1px dashed var(--gold);
-            opacity: 0.6;
-        }
-
-        .brand-text h1 {
-            font-size: 1.22rem;
-            font-weight: 900;
-            color: #fff;
-            line-height: 1.2;
-        }
-
-        .brand-text span {
-            font-size: 0.78rem;
-            color: var(--gold);
-            font-weight: 700;
-            display: block;
-        }
-
-        nav ul {
-            list-style: none;
-            display: flex;
-            gap: 1.5rem;
-            flex-wrap: wrap;
-            align-items: center;
-        }
-
-        nav a {
-            color: var(--text-muted);
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 0.95rem;
-            transition: color 0.25s;
-            position: relative;
-            padding: 0.3rem 0;
-        }
-
-        nav a::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            right: 0;
-            width: 0;
-            height: 2px;
-            background: var(--cyan);
-            transition: width 0.3s ease;
-        }
-
-        nav a:hover, nav a.active {
-            color: var(--cyan);
-        }
-
-        nav a:hover::after, nav a.active::after {
-            width: 100%;
-        }
-
-        .nav-cta {
-            background: linear-gradient(135deg, var(--gold), #c8961e);
-            color: var(--bg-dark) !important;
-            padding: 0.48rem 1.25rem !important;
-            border-radius: 10px;
-            font-weight: 800;
-            box-shadow: 0 4px 15px var(--gold-glow);
-            transition: transform 0.2s, box-shadow 0.2s !important;
-        }
-
-        .nav-cta::after {
-            display: none !important;
-        }
-
-        .nav-cta:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 22px rgba(229, 184, 66, 0.5);
-        }
-
-        .menu-toggle {
-            display: none;
-            background: none;
-            border: 1px solid var(--border-gold);
-            color: var(--gold);
-            padding: 0.4rem 0.7rem;
-            border-radius: 8px;
-            font-size: 1.2rem;
-            cursor: pointer;
-        }
-
-        /* Hero Section */
-        .hero {
-            padding: 5rem 5% 4.5rem;
-            background: radial-gradient(circle at 20% 25%, rgba(0, 229, 255, 0.13), transparent 45%),
-                        radial-gradient(circle at 80% 70%, rgba(229, 184, 66, 0.1), transparent 45%),
-                        linear-gradient(180deg, rgba(7, 22, 48, 0.85) 0%, rgba(4, 11, 26, 0.95) 100%);
-            border-bottom: 1px solid var(--border-gold);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero-container {
-            max-width: 1180px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 1.35fr 0.85fr;
-            gap: 3rem;
-            align-items: center;
-        }
-
-        .badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: rgba(229, 184, 66, 0.12);
-            color: var(--gold);
-            border: 1px solid var(--gold);
-            padding: 0.35rem 1.15rem;
-            border-radius: 50px;
-            font-size: 0.88rem;
-            font-weight: 800;
-            margin-bottom: 1.1rem;
-            box-shadow: 0 0 20px rgba(229, 184, 66, 0.15);
-        }
-
-        .hero-content h2 {
-            font-size: clamp(2.1rem, 4.2vw, 3.2rem);
-            font-weight: 900;
-            margin-bottom: 0.45rem;
-            color: #fff;
-            letter-spacing: -0.5px;
-        }
-
-        .hero-content h3 {
-            font-size: clamp(1.1rem, 2.1vw, 1.45rem);
-            color: var(--cyan);
-            font-weight: 800;
-            margin-bottom: 1.3rem;
-        }
-
-        .hero-content p {
-            color: var(--text-muted);
-            font-size: 1.05rem;
-            margin-bottom: 2rem;
-            text-align: justify;
-        }
-
-        .hero-btns {
-            display: flex;
-            gap: 1rem;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 9px;
-            padding: 0.85rem 1.65rem;
-            border-radius: 12px;
-            font-weight: 800;
-            font-size: 0.98rem;
-            text-decoration: none;
-            cursor: pointer;
-            border: none;
-            transition: all 0.25s ease;
-        }
-
-        .btn:hover {
-            transform: translateY(-3px);
-        }
-
-        .btn-gold {
-            background: linear-gradient(135deg, var(--gold), #d99b16);
-            color: var(--bg-dark);
-            box-shadow: 0 8px 22px var(--gold-glow);
-        }
-
-        .btn-gold:hover {
-            box-shadow: 0 12px 28px rgba(229, 184, 66, 0.45);
-        }
-
-        .btn-cyan {
-            background: linear-gradient(135deg, var(--cyan), #00b0ff);
-            color: var(--bg-dark);
-            box-shadow: 0 8px 22px var(--cyan-glow);
-        }
-
-        .btn-cyan:hover {
-            box-shadow: 0 12px 28px rgba(0, 229, 255, 0.5);
-        }
-
-        .btn-outline {
-            background: rgba(255, 255, 255, 0.04);
-            color: var(--text-light);
-            border: 1px solid var(--border-cyan);
-        }
-
-        .btn-outline:hover {
-            border-color: var(--cyan);
-            background: rgba(0, 229, 255, 0.08);
-        }
-
-        /* Hero Profile Visual with Surveying Reticle */
-        .hero-profile {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            position: relative;
-        }
-
-        .profile-wrapper {
-            position: relative;
-            width: 300px;
-            height: 300px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .reticle-ring {
-            position: absolute;
-            inset: -14px;
-            border-radius: 50%;
-            border: 2px dashed rgba(0, 229, 255, 0.45);
-            animation: spinSlow 28s linear infinite;
-            pointer-events: none;
-        }
-
-        .reticle-ring-inner {
-            position: absolute;
-            inset: -6px;
-            border-radius: 50%;
-            border: 1px solid rgba(229, 184, 66, 0.4);
-            pointer-events: none;
-        }
-
-        @keyframes spinSlow {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
-
-        .profile-frame {
-            width: 275px;
-            height: 275px;
-            border-radius: 50%;
-            border: 4px solid var(--gold);
-            box-shadow: 0 0 35px rgba(0, 229, 255, 0.3);
-            overflow: hidden;
-            background: var(--bg-card);
-            position: relative;
-            z-index: 2;
-        }
-
-        .profile-frame img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: top center;
-            transition: transform 0.4s ease;
-        }
-
-        .profile-frame:hover img {
-            transform: scale(1.06);
-        }
-
-        .floating-chip {
-            position: absolute;
-            background: rgba(7, 22, 48, 0.92);
-            backdrop-filter: blur(10px);
-            border: 1px solid var(--gold);
-            padding: 0.4rem 0.95rem;
-            border-radius: 50px;
-            font-size: 0.82rem;
-            font-weight: 800;
-            color: #fff;
-            z-index: 3;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.45);
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .chip-top {
-            top: 8px;
-            right: -10px;
-            border-color: var(--cyan);
-            color: var(--cyan);
-        }
-
-        .chip-bottom {
-            bottom: 12px;
-            left: -10px;
-            color: var(--gold);
-        }
-
-        .profile-caption {
-            margin-top: 1.4rem;
-            text-align: center;
-            background: rgba(12, 33, 68, 0.85);
-            border: 1px solid var(--border-gold);
-            padding: 0.48rem 1.35rem;
-            border-radius: 50px;
-            font-size: 0.88rem;
-            font-weight: 700;
-            color: var(--text-light);
-        }
-
-        /* Stats Strip */
-        .stats-bar {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1.3rem;
-            max-width: 1180px;
-            margin: -2.3rem auto 2.5rem;
-            padding: 0 5%;
-            position: relative;
-            z-index: 10;
-        }
-
-        .stat-box {
-            background: linear-gradient(145deg, var(--bg-card), var(--bg-navy));
-            border: 1px solid var(--border-gold);
-            padding: 1.4rem 1rem;
-            border-radius: 16px;
-            text-align: center;
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
-            transition: transform 0.25s, border-color 0.25s;
-        }
-
-        .stat-box:hover {
-            transform: translateY(-5px);
-            border-color: var(--cyan);
-        }
-
-        .stat-box strong {
-            display: block;
-            font-size: 2rem;
-            font-weight: 900;
-            color: var(--gold);
-            line-height: 1.2;
-            margin-bottom: 0.25rem;
-        }
-
-        .stat-box span {
-            font-size: 0.92rem;
-            color: var(--text-muted);
-            font-weight: 600;
-        }
-
-        /* General Sections */
-        section {
-            padding: 4.2rem 5%;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .section-header {
-            text-align: center;
-            margin-bottom: 3rem;
-        }
-
-        .section-header h2 {
-            font-size: clamp(1.75rem, 3vw, 2.2rem);
-            font-weight: 900;
-            color: #fff;
-            margin-bottom: 0.5rem;
-        }
-
-        .section-header h2 span {
-            color: var(--gold);
-        }
-
-        .section-header p {
-            color: var(--text-muted);
-            max-width: 680px;
-            margin: 0 auto;
-            font-size: 1rem;
-        }
-
-        /* Technical Arsenal / Software Skills Bar */
-        .skills-container {
-            background: rgba(12, 33, 68, 0.6);
-            border: 1px solid var(--border-cyan);
-            border-radius: 18px;
-            padding: 2rem;
-            margin-top: 1rem;
-        }
-
-        .skills-title {
-            text-align: center;
-            font-size: 1.15rem;
-            font-weight: 800;
-            color: var(--cyan);
-            margin-bottom: 1.4rem;
-        }
-
-        .skills-pills {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 0.85rem;
-        }
-
-        .skill-pill {
-            background: var(--bg-dark);
-            border: 1px solid var(--border-gold);
-            color: var(--text-light);
-            padding: 0.55rem 1.2rem;
-            border-radius: 50px;
-            font-size: 0.92rem;
-            font-weight: 700;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            transition: all 0.25s;
-        }
-
-        .skill-pill:hover {
-            border-color: var(--cyan);
-            background: rgba(0, 229, 255, 0.1);
-            transform: translateY(-2px);
-        }
-
-        .skill-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: var(--gold);
-        }
-
-        /* Services Grid */
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .service-card {
-            background: linear-gradient(160deg, var(--bg-card) 0%, var(--bg-navy) 100%);
-            border: 1px solid var(--border-cyan);
-            border-radius: 16px;
-            padding: 1.8rem;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .service-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            right: 0;
-            width: 100%;
-            height: 4px;
-            background: linear-gradient(90deg, var(--cyan), var(--gold));
-            opacity: 0.75;
-        }
-
-        .service-card:hover {
-            transform: translateY(-7px);
-            border-color: var(--gold);
-            box-shadow: 0 14px 35px rgba(0, 229, 255, 0.12);
-        }
-
-        .service-icon-box {
-            width: 56px;
-            height: 56px;
-            border-radius: 12px;
-            background: rgba(0, 229, 255, 0.1);
-            border: 1px solid var(--border-cyan);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 1.1rem;
-            color: var(--cyan);
-        }
-
-        .service-tag {
-            font-size: 0.78rem;
-            color: var(--gold);
-            font-weight: 800;
-            margin-bottom: 0.35rem;
-            display: block;
-        }
-
-        .service-card h3 {
-            font-size: 1.22rem;
-            color: #fff;
-            margin-bottom: 0.7rem;
-            font-weight: 800;
-        }
-
-        .service-card p {
-            font-size: 0.94rem;
-            color: var(--text-muted);
-            margin-bottom: 1.5rem;
-        }
-
-        .service-link {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            background: rgba(229, 184, 66, 0.14);
-            color: var(--gold);
-            border: 1px solid var(--gold);
-            padding: 0.65rem 1rem;
-            border-radius: 10px;
-            text-decoration: none;
-            font-weight: 800;
-            transition: all 0.25s;
-        }
-
-        .service-link:hover {
-            background: var(--gold);
-            color: var(--bg-dark);
-        }
-
-        /* Visual Portfolio Section (Using Exact img1.jpg - img5.jpg) */
-        .portfolio-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 1.6rem;
-        }
-
-        .project-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-gold);
-            border-radius: 16px;
-            overflow: hidden;
-            transition: all 0.3s ease;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
-            display: flex;
-            flex-direction: column;
-        }
-
-        .project-card:hover {
-            transform: translateY(-6px);
-            border-color: var(--cyan);
-            box-shadow: 0 15px 35px rgba(0, 229, 255, 0.18);
-        }
-
-        .project-img-box {
-            height: 225px;
-            background: #061329;
-            position: relative;
-            overflow: hidden;
-            cursor: pointer;
-            border-bottom: 1px solid var(--border-gold);
-        }
-
-        .project-img-box img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.5s ease;
-        }
-
-        .project-card:hover .project-img-box img {
-            transform: scale(1.08);
-        }
-
-        .zoom-hint {
-            position: absolute;
-            top: 12px;
-            left: 12px;
-            background: rgba(4, 11, 26, 0.8);
-            color: var(--cyan);
-            border: 1px solid var(--border-cyan);
-            padding: 0.25rem 0.65rem;
-            border-radius: 6px;
-            font-size: 0.78rem;
-            font-weight: 700;
-            backdrop-filter: blur(4px);
-        }
-
-        .project-info {
-            padding: 1.35rem;
-            flex-grow: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        .project-meta {
-            display: inline-block;
-            font-size: 0.82rem;
-            color: var(--gold);
-            margin-bottom: 0.4rem;
-            font-weight: 800;
-        }
-
-        .project-info h3 {
-            font-size: 1.18rem;
-            color: #fff;
-            margin-bottom: 0.45rem;
-            font-weight: 800;
-        }
-
-        .project-info p {
-            font-size: 0.92rem;
-            color: var(--text-muted);
-        }
-
-        /* Lightbox Modal for Project Images */
-        .lightbox {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(2, 6, 15, 0.92);
-            backdrop-filter: blur(10px);
-            z-index: 3000;
-            align-items: center;
-            justify-content: center;
-            padding: 2rem;
-            flex-direction: column;
-        }
-
-        .lightbox.open {
-            display: flex;
-        }
-
-        .lightbox img {
-            max-width: 92%;
-            max-height: 80vh;
-            border-radius: 12px;
-            border: 2px solid var(--cyan);
-            box-shadow: 0 0 40px rgba(0, 229, 255, 0.3);
-        }
-
-        .lightbox-caption {
-            margin-top: 1rem;
-            color: var(--gold);
-            font-size: 1.2rem;
-            font-weight: 800;
-        }
-
-        .lightbox-close {
-            position: absolute;
-            top: 25px;
-            left: 30px;
-            background: var(--bg-card);
-            color: #fff;
-            border: 1px solid var(--gold);
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            font-size: 1.4rem;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        /* Timeline Section */
-        .timeline {
-            position: relative;
-            max-width: 920px;
-            margin: 0 auto;
-            border-right: 3px solid var(--gold);
-            padding-right: 2rem;
-        }
-
-        .timeline-item {
-            background: linear-gradient(145deg, var(--bg-card), var(--bg-navy));
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 14px;
-            padding: 1.5rem;
-            margin-bottom: 1.5rem;
-            position: relative;
-            transition: transform 0.25s, border-color 0.25s;
-        }
-
-        .timeline-item:hover {
-            transform: translateX(-5px);
-            border-color: var(--cyan);
-        }
-
-        .timeline-item::before {
-            content: "";
-            position: absolute;
-            right: -2.55rem;
-            top: 1.6rem;
-            width: 16px;
-            height: 16px;
-            border-radius: 50%;
-            background: var(--cyan);
-            border: 3px solid var(--bg-dark);
-            box-shadow: 0 0 12px var(--cyan);
-        }
-
-        .timeline-date {
-            color: var(--gold);
-            font-size: 0.88rem;
-            font-weight: 800;
-            margin-bottom: 0.3rem;
-            display: block;
-        }
-
-        .timeline-item h3 {
-            color: #fff;
-            font-size: 1.15rem;
-            margin-bottom: 0.4rem;
-            font-weight: 800;
-        }
-
-        .timeline-item p {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-        }
-
-        /* Secondary Section: YouTube Channel Resources & Video Attachments */
-        .resources-box {
-            background: linear-gradient(145deg, #081a38, #051024);
-            border: 1px solid var(--border-cyan);
-            border-radius: 20px;
-            padding: 2.5rem 4%;
-            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
-        }
-
-        .resource-item {
-            background: var(--bg-dark);
-            border: 1px solid var(--border-gold);
-            border-radius: 14px;
-            margin-bottom: 1.1rem;
-            overflow: hidden;
-            transition: border-color 0.25s;
-        }
-
-        .resource-item[open] {
-            border-color: var(--cyan);
-        }
-
-        .resource-summary {
-            padding: 1.15rem 1.5rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            cursor: pointer;
-            font-weight: 800;
-            font-size: 1.05rem;
-            color: #fff;
-            background: rgba(12, 33, 68, 0.65);
-            list-style: none;
-            gap: 1rem;
-        }
-
-        .resource-summary::-webkit-details-marker {
-            display: none;
-        }
-
-        .resource-badge {
-            background: rgba(0, 229, 255, 0.14);
-            color: var(--cyan);
-            border: 1px solid var(--cyan);
-            padding: 0.25rem 0.85rem;
-            border-radius: 50px;
-            font-size: 0.82rem;
-            white-space: nowrap;
-        }
-
-        .resource-body {
-            padding: 1.5rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
-        }
-
-        .instructions-banner {
-            background: rgba(255, 140, 0, 0.12);
-            border-right: 4px solid var(--amber);
-            padding: 1rem 1.25rem;
-            border-radius: 8px;
-            margin-bottom: 1.5rem;
-            font-size: 0.94rem;
-            color: #fff;
-        }
-
-        .prompts-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 1.2rem;
-        }
-
-        .prompt-card {
-            background: #061329;
-            border: 1px solid var(--border-cyan);
-            border-radius: 12px;
-            padding: 1.2rem;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        .prompt-card h4 {
-            color: var(--gold);
-            font-size: 1rem;
-            margin-bottom: 0.55rem;
-        }
-
-        .prompt-text {
-            background: #020710;
-            border: 1px solid rgba(255,255,255,0.08);
-            border-radius: 8px;
-            padding: 0.8rem;
-            font-size: 0.84rem;
-            color: #cbd5e1;
-            max-height: 155px;
-            overflow-y: auto;
-            white-space: pre-wrap;
-            margin-bottom: 0.9rem;
-            font-family: 'Tajawal', monospace;
-        }
-
-        .copy-btn {
-            width: 100%;
-            background: linear-gradient(135deg, var(--cyan), #00acc1);
-            color: var(--bg-dark);
-            font-family: 'Cairo', sans-serif;
-            font-weight: 800;
-            padding: 0.6rem;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 0.9rem;
-            transition: all 0.2s;
-        }
-
-        .copy-btn:hover {
-            filter: brightness(1.1);
-        }
-
-        .copy-btn.copied {
-            background: var(--success);
-            color: #fff;
-        }
-
-        /* Floating WhatsApp Button */
-        .floating-wa {
-            position: fixed;
-            bottom: 24px;
-            left: 24px;
-            z-index: 1500;
-            background: linear-gradient(135deg, #25D366, #128C7E);
-            color: #fff;
-            padding: 0.7rem 1.2rem;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 800;
-            font-size: 0.92rem;
-            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            transition: transform 0.25s;
-        }
-
-        .floating-wa:hover {
-            transform: scale(1.06);
-        }
-
-        /* Footer */
-        footer {
-            background: #020712;
-            border-top: 1px solid var(--border-gold);
-            padding: 3.5rem 5% 2rem;
-            text-align: center;
-            margin-top: 2rem;
-        }
-
-        .footer-slogan {
-            color: var(--cyan);
-            font-weight: 800;
-            font-size: 1.2rem;
-            margin: 0.4rem 0 1.5rem;
-        }
-
-        .footer-contacts {
-            display: flex;
-            justify-content: center;
-            gap: 1rem;
-            flex-wrap: wrap;
-            margin-bottom: 2rem;
-        }
-
-        .copyright {
-            color: #64748B;
-            font-size: 0.86rem;
-            border-top: 1px solid rgba(255,255,255,0.06);
-            padding-top: 1.2rem;
-        }
-
-        @media (max-width: 880px) {
-            .hero-container {
-                grid-template-columns: 1fr;
-                text-align: center;
-            }
-            .hero-content p {
-                text-align: center;
-            }
-            .hero-btns {
-                justify-content: center;
-            }
-            .menu-toggle {
-                display: block;
-            }
-            nav {
-                width: 100%;
-                display: none;
-                margin-top: 0.8rem;
-            }
-            nav.open {
-                display: block;
-            }
-            nav ul {
-                flex-direction: column;
-                gap: 0.8rem;
-                padding: 1rem 0;
-                background: rgba(7, 22, 48, 0.95);
-                border-radius: 12px;
-                border: 1px solid var(--border-gold);
-            }
-            header {
-                flex-wrap: wrap;
-            }
-            .resource-summary {
-                flex-direction: column;
-                text-align: center;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-    <div id="scroll-progress"></div>
+    <div id="scroll-progress" aria-hidden="true"></div>
 
     <!-- Header -->
     <header id="main-header">
-        <a href="#" class="brand">
-            <div class="brand-logo">NF</div>
+        <a href="#about" class="brand">
+            <div class="brand-logo-wrap">
+                <img src="logo.png" alt="شعار نيو فيوتشر" width="48" height="48">
+            </div>
             <div class="brand-text">
-                <h1>م. لطفي علي مؤمن</h1>
-                <span>مكتب ومنصة نيو فيوتشر للهندسة والمساحة</span>
+                <div class="brand-title">نيو فيوتشر | New Future</div>
+                <span>م. لطفي علي مؤمن — الهندسة الميدانية والأتمتة الذكية</span>
             </div>
         </a>
-        <button class="menu-toggle" onclick="document.getElementById('main-nav').classList.toggle('open')" aria-label="القائمة">☰</button>
-        <nav id="main-nav">
+
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="فتح القائمة" aria-expanded="false">☰</button>
+
+        <nav id="main-nav" aria-label="التنقل الرئيسي">
             <ul>
-                <li><a href="#about" onclick="closeNav()">من أنا</a></li>
-                <li><a href="#services" onclick="closeNav()">الخدمات الهندسية</a></li>
-                <li><a href="#portfolio" onclick="closeNav()">معرض الأعمال</a></li>
-                <li><a href="#experience" onclick="closeNav()">السجل المهني</a></li>
-                <li><a href="#prompts" onclick="closeNav()">ملحقات القناة</a></li>
-                <li><a href="https://wa.me/967773725655?text=السلام%20عليكم%20باشمهندس%20لطفي،%20أود%20التواصل%20لطلب%20خدمة%20هندسية" target="_blank" class="nav-cta">طلب خدمة هندسية</a></li>
+                <li><a href="#compare">قبل وبعد</a></li>
+                <li><a href="#systems">الأنظمة الذكية</a></li>
+                <li><a href="#prompts">مختبر الأوامر</a></li>
+                <li><a href="#engineering">الهندسة والإشراف</a></li>
+                <li><a href="#projects">المشاريع</a></li>
+                <li><a href="#community">الحسابات</a></li>
+                <li><button type="button" class="nav-cta" onclick="openRequestModal()">اطلب خدمة / نظام</button></li>
             </ul>
         </nav>
     </header>
 
-    <!-- Hero (Official Executive Identity + Real Profile Photo profile.jpg) -->
-    <section class="hero" id="about">
-        <div class="hero-container">
-            <div class="hero-content">
-                <span class="badge">🎯 دقة ميدانية • سلطة معرفية • تنفيذ احترافي</span>
-                <h2>م. لطفي علي سالم مؤمن</h2>
-                <h3>مهندس مدني واستشاري مساحة ميداني | مؤسس منصة "نيو فيوتشر"</h3>
-                <p>
-                    مهندس مدني بخبرة عملية تزيد عن 8 سنوات في التنفيذ الميداني والإشراف الهندسي لمشاريع الطرق الجبلية والحضرية، شبكات البنية التحتية، المنشآت السكنية، ومشاريع خطوط الكهرباء. متخصص في الرفع والتوقيع المساحي الدقيق، حساب الكميات وإعداد المستخلصات، وتطوير أنظمة المكتب الفني الحديثة لسد الفجوة بين المخططات الهندسية والواقع الميداني بأعلى معايير الجودة.
-                </p>
-                <div class="hero-btns">
-                    <a href="https://wa.me/967773725655?text=السلام%20عليكم%20باشمهندس%20لطفي،%20أود%20التواصل%20لطلب%20خدمة%20أو%20استشارة%20هندسية" target="_blank" class="btn btn-gold">📐 طلب خدمة أو استشارة هندسية</a>
-                    <a href="https://www.youtube.com/@NewFutureEng" target="_blank" class="btn btn-cyan">🎬 شاهد شروحاتنا الميدانية</a>
-                    <a href="#portfolio" class="btn btn-outline">🏗️ تصفح معرض المشاريع</a>
-                </div>
-            </div>
-
-            <div class="hero-profile">
-                <div class="profile-wrapper">
-                    <div class="reticle-ring"></div>
-                    <div class="reticle-ring-inner"></div>
-                    <div class="floating-chip chip-top">⚡ خبرة ميدانية +8 سنوات</div>
-                    <div class="profile-frame">
-                        <img src="profile.jpg" alt="المهندس لطفي علي سالم مؤمن">
+    <main>
+        <!-- Dual-Path Executive Hero -->
+        <section class="hero" id="about">
+            <canvas id="hero-canvas" aria-hidden="true"></canvas>
+            <div class="hero-container">
+                <div class="hero-content">
+                    <div class="live-badge">
+                        <span class="pulse-dot"></span>
+                        خبرة هندسية ميدانية +8 سنوات • حلول الأتمتة بالذكاء الاصطناعي
                     </div>
-                    <div class="floating-chip chip-bottom">🎯 دقة مساحية وهندسية</div>
+                    <h1>دقة الهندسة الميدانية.. <span class="text-gradient">وذكاء التقنية الحديثة</span> في مكان واحد</h1>
+                    <div class="hero-subtitle">م. لطفي علي سالم مؤمن | مهندس مدني واستشاري مساحة ومطوّر أنظمة أتمتة محلية</div>
+                    <p>
+                        نجمع بين صرامة التنفيذ الميداني والإشراف الهندسي في مشاريع الطرق والبنية التحتية والإنشاءات (+310 كم)، وبين قوة الذكاء الاصطناعي لبناء أنظمة عمل ذكية تعمل محلياً <strong>بدون إنترنت</strong>. تصفح خدماتنا الهندسية، أو انسخ أوامر القناة المجانية، أو اطلب تفصيل نظام مخصص لعملك.
+                    </p>
+
+                    <div class="hero-btns">
+                        <a href="#engineering" class="btn btn-gold">📐 الخدمات الهندسية والإشراف</a>
+                        <a href="#systems" class="btn btn-cyan">⚡ الأنظمة الذكية ومختبر الأوامر</a>
+                    </div>
+
+                    <div class="hero-quick-socials">
+                        <span>قنواتنا الرسمية:</span>
+                        <a href="https://www.youtube.com/@NewFutureEng" target="_blank" rel="noopener noreferrer" class="mini-social" title="يوتيوب" aria-label="YouTube">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+                        </a>
+                        <a href="https://t.me/NewFutureEng" target="_blank" rel="noopener noreferrer" class="mini-social" title="قناة تليجرام" aria-label="Telegram">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+                        </a>
+                        <a href="https://whatsapp.com/channel/0029VbEFcv01nozAtNVF602a" target="_blank" rel="noopener noreferrer" class="mini-social" title="قناة واتساب" aria-label="WhatsApp Channel">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.03 2C6.5 2 2 6.48 2 12c0 1.96.56 3.79 1.53 5.33L2 22l4.81-1.5A10 10 0 0 0 12.03 22C17.55 22 22 17.52 22 12S17.55 2 12.03 2zm5.82 14.12c-.25.7-1.45 1.34-2 1.42-.52.08-1.18.11-1.9-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5-4.38-5.15-4.58-.15-.2-1.23-1.64-1.23-3.13s.78-2.22 1.06-2.52c.28-.3.61-.38.81-.38h.58c.19 0 .44-.07.69.52.25.6.86 2.1.94 2.25.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.54-.15.15-.31.31-.13.62.18.3.8 1.32 1.72 2.14 1.18 1.05 2.18 1.38 2.48 1.53.3.15.48.13.66-.08.18-.2.76-.89.96-1.19.2-.3.4-.25.68-.15.28.1 1.77.84 2.07.99.3.15.51.23.58.35.08.13.08.73-.17 1.43z"/></svg>
+                        </a>
+                        <a href="https://www.facebook.com/lotfi.newfuture" target="_blank" rel="noopener noreferrer" class="mini-social" title="فيسبوك" aria-label="Facebook">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.23.2 2.23.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg>
+                        </a>
+                        <a href="https://www.instagram.com/lotfi_newfuture" target="_blank" rel="noopener noreferrer" class="mini-social" title="إنستغرام" aria-label="Instagram">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23c1.27-.06 1.65-.07 4.85-.07zm0 3.67a6.17 6.17 0 1 0 0 12.34 6.17 6.17 0 0 0 0-12.34zm0 10.17a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.41-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg>
+                        </a>
+                        <a href="https://www.tiktok.com/@lotfi_newfuture" target="_blank" rel="noopener noreferrer" class="mini-social" title="تيك توك" aria-label="TikTok">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+                        </a>
+                    </div>
                 </div>
-                <div class="profile-caption">📍 اليمن - حضرموت | تريم</div>
+
+                <div class="hero-profile">
+                    <div class="profile-wrapper">
+                        <div class="reticle-ring"></div>
+                        <div class="reticle-ring-2"></div>
+                        <div class="floating-chip chip-top">⚡ أتمتة ذكية 100% محلياً</div>
+                        <div class="profile-frame">
+                            <img src="profile.jpg" alt="المهندس لطفي علي سالم مؤمن" width="278" height="278" decoding="async">
+                        </div>
+                        <div class="floating-chip chip-bottom">🎯 خبرة ميدانية +8 سنوات</div>
+                    </div>
+                    <div class="profile-caption">📍 حضرموت • خدمات ميدانية وعن بُعد للعالم العربي</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Strip (Real values in HTML + Smooth Animation) -->
+        <div class="stats-bar">
+            <div class="stat-box">
+                <strong class="counter" data-target="8" data-prefix="+" data-suffix=" سنوات">+8 سنوات</strong>
+                <span>خبرة ميدانية وإشراف هندسي</span>
+            </div>
+            <div class="stat-box">
+                <strong class="counter" data-target="310" data-prefix="+" data-suffix=" كم">+310 كم</strong>
+                <span>مشاريع طرق وشبكات منفذة</span>
+            </div>
+            <div class="stat-box">
+                <strong class="counter" data-target="90" data-prefix="" data-suffix="%">90%</strong>
+                <span>توفير في وقت التقارير والروتين</span>
+            </div>
+            <div class="stat-box">
+                <strong class="counter" data-target="100" data-prefix="" data-suffix="%">100%</strong>
+                <span>أنظمة محلية بدون إنترنت وبخصوصية تامة</span>
             </div>
         </div>
-    </section>
 
-    <!-- Stats Strip -->
-    <div class="stats-bar">
-        <div class="stat-box">
-            <strong>+8 سنوات</strong>
-            <span>خبرة ميدانية وإشراف هندسي</span>
+        <!-- Trust Bar (Organizations & Consulting Record) -->
+        <div class="trust-bar reveal">
+            <span class="trust-label">جهات ومؤسسات عملتُ ضمن مشاريعها:</span>
+            <div class="trust-items">
+                <span>صندوق صيانة الطرق – عدن</span>
+                <span>مجموعة العمودي للمقاولات</span>
+                <span>مؤسسة علي حسين مبارك وإخوانه</span>
+                <span>مكتب تكنو عمارة للاستشارات</span>
+                <span>مكتب زين للمقاولات (تدريب)</span>
+            </div>
         </div>
-        <div class="stat-box">
-            <strong>+310 كم</strong>
-            <span>مشاريع طرق وشبكات منفذة</span>
-        </div>
-        <div class="stat-box">
-            <strong>+10 سنوات</strong>
-            <span>احتراف أجهزة Total Station & Level</span>
-        </div>
-        <div class="stat-box">
-            <strong>100%</strong>
-            <span>التزام بالمواصفات الفنية والجدول الزمني</span>
-        </div>
-    </div>
 
-    <!-- Technical Skills & Engineering Arsenal -->
-    <section style="padding-top: 1.5rem; padding-bottom: 1rem;">
-        <div class="skills-container">
-            <div class="skills-title">🛠️ الترسانة التقنية والبرمجيات الهندسية المعتمدة</div>
+        <!-- Section 1: Interactive Before / After Comparison -->
+        <section id="compare" class="reveal">
+            <div class="section-header">
+                <span class="section-kicker">✨ تجربة تفاعلية حية — اسحب الخط الفاصل</span>
+                <h2>كيف نُرقّي نظامك <span>من كذا.. إلى كذا!</span></h2>
+                <p>اسحب المؤشر يميناً ويساراً لترى بنفسك الفرق بين الكود الأساسي بالشاشة السوداء وبين البرنامج الاحترافي الجاهز للتسليم والعمل اليومي بضغطة زر.</p>
+            </div>
+
+            <div class="compare-showcase">
+                <div class="window-chrome">
+                    <div class="window-dots">
+                        <i style="background:#ef4444"></i>
+                        <i style="background:#eab308"></i>
+                        <i style="background:#22c55e"></i>
+                    </div>
+                    <div class="window-title">NEW FUTURE — Smart UI Upgrade Comparison</div>
+                    <div style="font-size:0.75rem;color:var(--cyan);font-weight:800;">⚡ 100% محلي (.exe)</div>
+                </div>
+
+                <div class="compare-stage" id="compare-stage">
+                    <div class="compare-layer compare-after">
+                        <img src="sys-after.png" alt="بعد الترقية: واجهة رسومية احترافية محفوظة الحقوق" width="1280" height="720" decoding="async">
+                    </div>
+                    <div class="compare-layer compare-before">
+                        <img src="sys-before.png" alt="قبل الترقية: شاشة الأوامر السوداء التقليدية" width="1280" height="720" decoding="async">
+                    </div>
+                    <span class="compare-label label-before">قبل: شاشة سوداء تقليدية</span>
+                    <span class="compare-label label-after">بعد: واجهة احترافية محفوظة الحقوق ✨</span>
+                    <div class="compare-divider">
+                        <div class="compare-knob">⇄</div>
+                    </div>
+                    <input type="range" min="0" max="100" value="50" class="compare-range" id="compare-range" aria-label="مقارنة قبل وبعد التطوير">
+                </div>
+
+                <div class="compare-footer">
+                    <p><strong>الفرق بين أداة هاوٍ وبرنامج شركة:</strong> نطوّر لك نظاماً بألوان شركتك، وأزرار واضحة بالعربية، ومعاينة آمنة قبل التنفيذ، وحماية كاملة للحقوق والملفات بصيغة <code>.exe</code>.</p>
+                    <button type="button" class="btn btn-gold" onclick="openRequestModal('أتمتة أعمال وبناء نظام مخصص')">🚀 اطلب نظاماً بهذه الاحترافية</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Smart Systems Portfolio -->
+        <section id="systems" class="reveal">
+            <div class="section-header">
+                <span class="section-kicker">💼 معرض الأنظمة والحلول الذكية</span>
+                <h2>أنظمة ذكية <span>بنيناها فعلياً</span> — ونفصّل مثلها لعملك</h2>
+                <p>كل نظام هنا نموذج واقعي يعمل بكفاءة على أرض الواقع. اضغط على أي صورة لتكبيرها، أو اطلب تفصيل نسخة مطابقة تماماً لقوالب شركتك أو محلك.</p>
+            </div>
+            <div class="systems-grid" id="systems-container"></div>
+        </section>
+
+        <!-- Section 3: Interactive ROI Calculator -->
+        <section id="roi" class="reveal">
+            <div class="section-header">
+                <span class="section-kicker">⏱️ حاسبة العائد والوقت المهدر</span>
+                <h2>كم ساعة تخسر سنوياً في <span>الأعمال المتكررة؟</span></h2>
+                <p>حرّك المؤشرات حسب واقع عملك اليومي، واكتشف كم يوماً كاملاً من وقتك أو وقت فريقك يمكن إنقاذه بنظام أتمتة واحد.</p>
+            </div>
+
+            <div class="roi-box">
+                <div>
+                    <div class="roi-control">
+                        <label for="roi-hours">ساعات العمل المتكرر يومياً (تقارير، إدخال، فرز ملفات): <span id="roi-hours-val">2 ساعة</span></label>
+                        <input type="range" id="roi-hours" class="roi-slider" min="0.5" max="8" step="0.5" value="2">
+                    </div>
+                    <div class="roi-control">
+                        <label for="roi-days">عدد أيام العمل في الشهر: <span id="roi-days-val">24 يوم</span></label>
+                        <input type="range" id="roi-days" class="roi-slider" min="10" max="30" step="1" value="24">
+                    </div>
+                    <p style="font-size:0.9rem;color:var(--text-muted);">
+                        💡 <strong>قاعدة نيو فيوتشر:</strong> أي مهمة متكررة لها خطوات ثابتة (في الهندسة، المقاولات، المحاسبة، أو المحلات) يمكن اختصار <strong>90%</strong> من وقتها بنظام محلي واحد يدفع تكلفته في أول أسبوع.
+                    </p>
+                </div>
+
+                <div class="roi-result-panel">
+                    <div style="font-size:0.88rem;color:var(--gold);font-weight:800;">نتيجة تحليل وقتك السنوي</div>
+                    <div class="roi-metrics">
+                        <div class="roi-metric">
+                            <strong id="roi-yearly-hours">576</strong>
+                            <small>ساعة مهدرة سنوياً</small>
+                        </div>
+                        <div class="roi-metric">
+                            <strong id="roi-yearly-days">72</strong>
+                            <small>يوم عمل كامل (8 ساعات)</small>
+                        </div>
+                        <div class="roi-metric saved" style="grid-column: span 2;">
+                            <strong id="roi-saved-hours">518 ساعة</strong>
+                            <small>الوقت الذي يوفره لك نظام أتمتة واحد سنوياً (نسبة 90%)</small>
+                        </div>
+                    </div>
+                    <a id="roi-wa-btn" href="https://wa.me/967773725655" target="_blank" rel="noopener noreferrer" class="btn btn-cyan" style="width:100%;">⚡ استعد هذا الوقت — اطلب نظامك الآن</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Smart Free Prompts Lab & Channel Videos -->
+        <section id="prompts" class="reveal">
+            <div class="lab-wrapper">
+                <div class="section-header" style="margin-bottom:2rem;">
+                    <span class="section-kicker">🎬 مختبر قناة نيو فيوتشر المجاني</span>
+                    <h2>أحدث الشروحات و<span>مختبر الأوامر الذكي</span></h2>
+                    <p>شاهد الشرح العملي مباشرة، ثم اكتب فكرتك داخل الأمر الأول وانسخ المراحل الأربعة جاهزة لتبني نظامك الخاص مجاناً.</p>
+                </div>
+
+                <div class="filter-tabs" id="video-tabs">
+                    <button type="button" class="tab-btn active" data-filter="all">الكل</button>
+                    <button type="button" class="tab-btn" data-filter="ai">⚡ أتمتة الذكاء الاصطناعي</button>
+                    <button type="button" class="tab-btn" data-filter="surveying">🎯 أسرار المساحة الميدانية</button>
+                </div>
+
+                <div class="videos-grid" id="videos-container"></div>
+
+                <div class="prompts-header-bar">
+                    <strong>💡 القالب الذهبي لبناء أي نظام أتمتة (4 مراحل متسلسلة):</strong> اكتب وصف فكرتك بكلامك العادي في الخانة المخصصة داخل <strong>المرحلة 01</strong>، ثم اضغط نسخ وألصقه في Gemini أو ChatGPT أو Claude!
+                </div>
+
+                <div class="prompts-grid" id="prompts-container"></div>
+
+                <div class="conversion-strip">
+                    <div>
+                        <h3>وقتك ضيق أو تريد نظاماً جاهزاً بدون أخطاء لشركتك؟</h3>
+                        <p>الأوامر مجانية بالكامل لتطبقها بنفسك، وإذا أردت أن أبني لك النظام كاملاً بواجهة احترافية مطابقة لقوالب عملك، اطلبه الآن.</p>
+                    </div>
+                    <div style="display:flex;gap:0.75rem;flex-wrap:wrap;justify-content:center;">
+                        <button type="button" class="btn btn-gold" onclick="openRequestModal('أتمتة أعمال وبناء نظام مخصص')">💼 اطلب نظامك المخصص</button>
+                        <a href="https://t.me/NewFutureEng" target="_blank" rel="noopener noreferrer" class="btn btn-outline">📢 انضم لقناة التليجرام</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Process + FAQ -->
+        <section class="reveal">
+            <div class="section-header">
+                <span class="section-kicker">🤝 منهجية عمل واضحة وشفافة</span>
+                <h2>كيف ننفّذ طلبك في <span>4 خطوات بسيطة؟</span></h2>
+            </div>
+
+            <div class="process-grid">
+                <div class="spotlight-card process-step">
+                    <div class="step-num">01</div>
+                    <h3>فهم احتياجك بدقة</h3>
+                    <p>تحدد نوع الخدمة أو النظام وترسل عينة من المخططات أو القوالب الحالية عبر واتساب.</p>
+                </div>
+                <div class="spotlight-card process-step">
+                    <div class="step-num">02</div>
+                    <h3>خطة واضحة واتفاق</h3>
+                    <p>نحدد المخرجات والمدة والتكلفة بشفافية تامة قبل بدء أي عمل ميداني أو برمجي.</p>
+                </div>
+                <div class="spotlight-card process-step">
+                    <div class="step-num">03</div>
+                    <h3>تنفيذ واختبار حقيقي</h3>
+                    <p>ننفذ العمل الهندسي أو نبني النظام بواجهة احترافية ونختبره معك حتى يصل لدقة 100%.</p>
+                </div>
+                <div class="spotlight-card process-step">
+                    <div class="step-num">04</div>
+                    <h3>تسليم احترافي ودعم</h3>
+                    <p>تستلم المخرجات الهندسية أو ملف <code>.exe</code> الجاهز مع فيديو شرح مختصر ودعم للتعديلات الأولية.</p>
+                </div>
+            </div>
+
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>هل تعمل أنظمة الأتمتة بدون إنترنت؟ وهل بيانات شركتي في أمان؟</summary>
+                    <div class="faq-answer">نعم 100%. جميع الأنظمة التي نبنيها تعمل محلياً على جهاز الكمبيوتر الخاص بك (ويندوز) بدون رفع أي ملفات أو بيانات سرية لشركتك على الإنترنت.</div>
+                </details>
+                <details class="faq-item">
+                    <summary>هل يمكن تفصيل نظام التقارير على قوالب الإكسل والوورد الخاصة بشركتي؟</summary>
+                    <div class="faq-answer">بالتأكيد! النماذج المعروضة في الموقع هي لإثبات القدرة فقط، أما نظامك فيُبنى خصيصاً ليطابق جداولك وشعاراتك ونوع مشروعك (طرق، مبانٍ، كهرباء، صيانة، أو محاسبة ومخازن).</div>
+                </details>
+                <details class="faq-item">
+                    <summary>هل الخدمات الهندسية والتصميم الإنشائي متاحة خارج حضرموت واليمن؟</summary>
+                    <div class="faq-answer">نعم؛ أعمال الرفع والتوقيع الميداني والإشراف متاحة في حضرموت، بينما خدمات المكتب الفني (حساب الكميات بـ Civil 3D، التصميم الإنشائي بـ ETABS وSAFE، المستخلصات، والاستشارات وأنظمة الأتمتة) متاحة عن بُعد لجميع الدول العربية والخليج.</div>
+                </details>
+                <details class="faq-item">
+                    <summary>كيف يتم الطلب والدفع داخل اليمن ومن دول الخليج والعالم العربي؟</summary>
+                    <div class="faq-answer">نقبل التحويلات المباشرة داخل اليمن (الكريمي / العمقي / جوالي)، ولعملاء السعودية والإمارات والدول العربية عبر الحوالات البنكية/الصرافة أو عبر منصات العمل الحر المضمونة حسب رغبة العميل.</div>
+                </details>
+            </div>
+        </section>
+
+        <!-- Section 6: Engineering Services -->
+        <section id="engineering" class="reveal">
+            <div class="section-header">
+                <span class="section-kicker">🏗️ القسم الهندسي والإشراف الميداني</span>
+                <h2>الخدمات <span>الهندسية والإشرافية</span></h2>
+                <p>خبرة تنفيذية تتجاوز 8 سنوات في الطرق الجبلية، الإشراف الهندسي، البنية التحتية، ومشاريع خطوط الكهرباء؛ تمنح خدماتنا واستشاراتنا دقة ميدانية حقيقية.</p>
+                <div class="availability-pill">🟢 متاح ميدانياً في حضرموت • وعن بُعد (تصميم إنشائي، كميات، واستشارات) لكل الدول العربية</div>
+            </div>
+
+            <div class="services-grid">
+                <div class="spotlight-card service-card">
+                    <div>
+                        <div class="service-icon-box">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg>
+                        </div>
+                        <span class="service-tag">🎯 أعمال المساحة الميدانية</span>
+                        <h3>الرفع والتوقيع المساحي الدقيق</h3>
+                        <p>رفع طبوغرافي للأراضي والمسارات الجبلية، وتوقيع المحاور والمباني ومسارات الطرق وأعمدة الكهرباء بأعلى دقة.</p>
+                    </div>
+                    <button type="button" class="service-link" onclick="openRequestModal('أعمال المساحة والرفع والتوقيع')">طلب الخدمة ⬅</button>
+                </div>
+
+                <div class="spotlight-card service-card">
+                    <div>
+                        <div class="service-icon-box">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/></svg>
+                        </div>
+                        <span class="service-tag">🏗️ الإشراف والتنفيذ الميداني</span>
+                        <h3>الإشراف الهندسي وإدارة المشاريع</h3>
+                        <p>الإشراف الفني والميداني وضبط الجودة لمشاريع الطرق، المباني السكنية، خطوط الكهرباء، وشبكات البنية التحتية.</p>
+                    </div>
+                    <button type="button" class="service-link" onclick="openRequestModal('الإشراف الهندسي وإدارة المشاريع')">طلب الخدمة ⬅</button>
+                </div>
+
+                <div class="spotlight-card service-card">
+                    <div>
+                        <div class="service-icon-box">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                        </div>
+                        <span class="service-tag">📐 التحليل والتصميم (متاح عن بُعد)</span>
+                        <h3>التصميم الإنشائي والمخططات</h3>
+                        <p>التحليل والتصميم الإنشائي للمنشآت الخرسانية باستخدام ETABS وSAFE وCSI Column وإخراج المخططات التنفيذية.</p>
+                    </div>
+                    <button type="button" class="service-link" onclick="openRequestModal('التصميم والتحليل الإنشائي')">طلب الخدمة ⬅</button>
+                </div>
+
+                <div class="spotlight-card service-card">
+                    <div>
+                        <div class="service-icon-box">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/></svg>
+                        </div>
+                        <span class="service-tag">📊 المكتب الفني (متاح عن بُعد)</span>
+                        <h3>حساب الكميات والمستخلصات</h3>
+                        <p>حساب كميات الحفر والردم والطبقات ببرنامج Civil 3D، وإعداد وتدقيق المستخلصات الهندسية والتقارير الفنية.</p>
+                    </div>
+                    <button type="button" class="service-link" onclick="openRequestModal('حساب الكميات والمستخلصات Civil 3D')">طلب الخدمة ⬅</button>
+                </div>
+
+                <div class="spotlight-card service-card">
+                    <div>
+                        <div class="service-icon-box">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                        </div>
+                        <span class="service-tag">🎓 الاستشارات والتوجيه الهندسي</span>
+                        <h3>استشارات هندسية وتدريب مساحة</h3>
+                        <p>جلسات استشارية لحل تحديات المواقع والطرق، وتدريب المهندسين والمكاتب على أجهزة Total Station.</p>
+                    </div>
+                    <button type="button" class="service-link" onclick="openRequestModal('استشارة هندسية أو تدريب مساحة')">طلب الخدمة ⬅</button>
+                </div>
+            </div>
+
             <div class="skills-pills">
-                <span class="skill-pill"><span class="skill-dot"></span>AutoCAD & Civil 3D (تصميم طرق وحصر كميات)</span>
-                <span class="skill-pill"><span class="skill-dot"></span>Total Station (Leica & Sokkia)</span>
-                <span class="skill-pill"><span class="skill-dot"></span>ETABS & SAFE & CSI Column (تصميم إنشائي)</span>
-                <span class="skill-pill"><span class="skill-dot"></span>إعداد وتدقيق المستخلصات الهندسية</span>
-                <span class="skill-pill"><span class="skill-dot"></span>Primavera & إدارة المشاريع</span>
-                <span class="skill-pill"><span class="skill-dot"></span>أتمتة التقارير والمكاتب الفنية (Python & AI)</span>
+                <span class="skill-pill"><span class="skill-dot"></span>AutoCAD &amp; Civil 3D</span>
+                <span class="skill-pill"><span class="skill-dot"></span>Total Station (Leica &amp; Sokkia)</span>
+                <span class="skill-pill"><span class="skill-dot"></span>ETABS &amp; SAFE &amp; CSI Column</span>
+                <span class="skill-pill"><span class="skill-dot"></span>حصر الكميات والمستخلصات</span>
+                <span class="skill-pill"><span class="skill-dot"></span>Primavera &amp; إدارة المشاريع</span>
+                <span class="skill-pill"><span class="skill-dot"></span>Python &amp; AI Automation</span>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Engineering Services -->
-    <section id="services">
-        <div class="section-header">
-            <h2>الخدمات <span>الهندسية والمساحية</span></h2>
-            <p>حلول ميدانية ومكتبية متكاملة للمقاولين، المكاتب الهندسية، والشركات باحترافية وموثوقية تضمن سلامة التنفيذ والحسابات المالية.</p>
-        </div>
+        <!-- Section 7: Filterable Field & Engineering Projects + Career Timeline -->
+        <section id="projects" class="reveal" style="padding-top:1.5rem;">
+            <div class="section-header">
+                <span class="section-kicker">📸 توثيق الخبرات والمشاريع المنفذة</span>
+                <h2>معرض <span>المشاريع والأعمال الهندسية</span></h2>
+                <p>اختر التصنيف لتصفح أعمالنا في الطرق والمساحة، الإشراف الهندسي والتصميم، ومشاريع البنية التحتية والكهرباء (اضغط على أي بطاقة للاستعراض الكامل).</p>
+            </div>
 
-        <div class="services-grid">
-            <div class="service-card">
-                <div>
-                    <div class="service-icon-box">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg>
+            <div class="filter-tabs" id="project-tabs">
+                <button type="button" class="tab-btn active" data-filter="all">الكل (10)</button>
+                <button type="button" class="tab-btn" data-filter="roads">🛣️ الطرق والمساحة</button>
+                <button type="button" class="tab-btn" data-filter="supervision">🏗️ الإشراف الهندسي والتصميم</button>
+                <button type="button" class="tab-btn" data-filter="infra">⚡ البنية التحتية والكهرباء</button>
+            </div>
+
+            <div class="portfolio-grid" id="projects-container"></div>
+
+            <!-- Career Timeline (Loaded dynamically from data.js) -->
+            <div class="section-header" style="margin-top:4rem;margin-bottom:2rem;">
+                <h2>السجل <span>المهني</span></h2>
+            </div>
+
+            <div class="timeline" id="career-timeline"></div>
+            <div style="text-align:center;margin-top:1.4rem;">
+                <button type="button" class="btn btn-outline" id="toggle-timeline-btn" onclick="toggleTimeline()">عرض كامل السجل المهني ⬇</button>
+            </div>
+        </section>
+
+        <!-- Section 8: Community & All Official Social Accounts -->
+        <section id="community" class="reveal">
+            <div class="section-header">
+                <span class="section-kicker">🌐 مجتمع وحسابات نيو فيوتشر الرسمية</span>
+                <h2>لا تفوّت أي أداة أو <span>شرح ميداني جديد</span></h2>
+                <p>انضم لقنوات التحديث المباشر ليصلك كل نظام وأداة جديدة فور صدورها، وتابعنا على منصتك المفضلة.</p>
+            </div>
+
+            <div class="community-vip">
+                <a href="https://t.me/NewFutureEng" target="_blank" rel="noopener noreferrer" class="spotlight-card vip-card vip-tg">
+                    <div class="vip-icon">
+                        <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
                     </div>
-                    <span class="service-tag">🎯 أعمال المساحة الميدانية</span>
-                    <h3>الرفع المساحي الطبوغرافي الدقيق</h3>
-                    <p>رفع مساحي تفصيلي للأراضي، المسارات الجبلية، والعقبات وإعداد المخططات الكنتورية والطبوغرافية بأعلى دقة.</p>
-                </div>
-                <a href="https://wa.me/967773725655?text=السلام%20عليكم%20م.%20لطفي،%20أود%20طلب%20خدمة%20الرفع%20المساحي%20الطبوغرافي" target="_blank" class="service-link">طلب الخدمة عبر واتساب ⬅</a>
-            </div>
-
-            <div class="service-card">
-                <div>
-                    <div class="service-icon-box">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>
-                    </div>
-                    <span class="service-tag">📍 التوقيع الهندسي بالموقع</span>
-                    <h3>توقيع المحاور والمنشآت والمسارات</h3>
-                    <p>توقيع محاور المباني، القواعد، مسارات الطرق، ومواقع أعمدة وشبكات الكهرباء والصرف الصحي وفق المخططات المعتمدة.</p>
-                </div>
-                <a href="https://wa.me/967773725655?text=السلام%20عليكم%20م.%20لطفي،%20أود%20طلب%20خدمة%20توقيع%20المحاور%20والمنشآت" target="_blank" class="service-link">طلب الخدمة عبر واتساب ⬅</a>
-            </div>
-
-            <div class="service-card">
-                <div>
-                    <div class="service-icon-box">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>
-                    </div>
-                    <span class="service-tag">📐 المكتب الفني والمستخلصات</span>
-                    <h3>حساب الكميات وتصفية المستخلصات</h3>
-                    <p>حساب كميات الحفر والردم والطبقات الإنشائية والأسفلتية ببرنامج Civil 3D، وإعداد وتدقيق المستخلصات الهندسية للمقاولين.</p>
-                </div>
-                <a href="https://wa.me/967773725655?text=السلام%20عليكم%20م.%20لطفي،%20أود%20طلب%20خدمة%20حساب%20الكميات%20والمستخلصات" target="_blank" class="service-link">طلب الخدمة عبر واتساب ⬅</a>
-            </div>
-
-            <div class="service-card">
-                <div>
-                    <div class="service-icon-box">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-                    </div>
-                    <span class="service-tag">🛣️ الاستشارات وأنظمة المشاريع</span>
-                    <h3>الاستشارات الفنية وتطوير أنظمة التقارير</h3>
-                    <p>الاستشارات الفنية لمشاريع الطرق والبنية التحتية، وتصميم منظومات أتمتة التقارير الفنية ولوحات التتبع لإدارة المشاريع بذكاء.</p>
-                </div>
-                <a href="https://wa.me/967773725655?text=السلام%20عليكم%20م.%20لطفي،%20أود%20طلب%20استشارة%20فنية%20أو%20تطوير%20نظام%20تقارير" target="_blank" class="service-link">طلب الخدمة عبر واتساب ⬅</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Visual Portfolio Section (Mapped to Exact Uploaded Images img1.jpg - img5.jpg) -->
-    <section id="portfolio">
-        <div class="section-header">
-            <h2>معرض <span>الأعمال الميدانية</span></h2>
-            <p>توثيق حي من أرض الميدان لأبرز مشاريع الطرق الجبلية والشوارع الحضرية والبنية التحتية (اضغط على أي صورة لتكبيرها).</p>
-        </div>
-
-        <div class="portfolio-grid">
-            <!-- Project 1: img3.jpg -->
-            <div class="project-card">
-                <div class="project-img-box" onclick="openLightbox('img3.jpg', 'مشروع سفلتة طريق عقبة الحبيب شهاب الدين - تريم')">
-                    <span class="zoom-hint">🔍 تكبير الصورة</span>
-                    <img src="img3.jpg" alt="مشروع سفلتة طريق عقبة شهاب" loading="lazy">
-                </div>
-                <div class="project-info">
                     <div>
-                        <span class="project-meta">مديرية تريم • إشراف فني ومساحي</span>
-                        <h3>مشروع سفلتة طريق عقبة شهاب</h3>
-                        <p>الإشراف الفني والميداني الشامل وإدارة أعمال المساحة الدقيقة للمرحلة الأولى بمديرية تريم.</p>
+                        <h3>قناة نيو فيوتشر على تليجرام</h3>
+                        <p>الأوامر الجاهزة، تحديثات الأنظمة، والكواليس التقنية والهندسية أولاً بأول.</p>
                     </div>
-                </div>
-            </div>
+                </a>
 
-            <!-- Project 2: img5.jpg -->
-            <div class="project-card">
-                <div class="project-img-box" onclick="openLightbox('img5.jpg', 'مشروع تأهيل الشوارع الحضرية بمديرية سيئون')">
-                    <span class="zoom-hint">🔍 تكبير الصورة</span>
-                    <img src="img5.jpg" alt="الشوارع الحضرية - سيئون" loading="lazy">
-                </div>
-                <div class="project-info">
+                <a href="https://whatsapp.com/channel/0029VbEFcv01nozAtNVF602a" target="_blank" rel="noopener noreferrer" class="spotlight-card vip-card vip-wa">
+                    <div class="vip-icon">
+                        <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M12.03 2C6.5 2 2 6.48 2 12c0 1.96.56 3.79 1.53 5.33L2 22l4.81-1.5A10 10 0 0 0 12.03 22C17.55 22 22 17.52 22 12S17.55 2 12.03 2zm5.82 14.12c-.25.7-1.45 1.34-2 1.42-.52.08-1.18.11-1.9-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5-4.38-5.15-4.58-.15-.2-1.23-1.64-1.23-3.13s.78-2.22 1.06-2.52c.28-.3.61-.38.81-.38h.58c.19 0 .44-.07.69.52.25.6.86 2.1.94 2.25.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.54-.15.15-.31.31-.13.62.18.3.8 1.32 1.72 2.14 1.18 1.05 2.18 1.38 2.48 1.53.3.15.48.13.66-.08.18-.2.76-.89.96-1.19.2-.3.4-.25.68-.15.28.1 1.77.84 2.07.99.3.15.51.23.58.35.08.13.08.73-.17 1.43z"/></svg>
+                    </div>
                     <div>
-                        <span class="project-meta">صندوق صيانة الطرق • استشاري مساحة</span>
-                        <h3>الشوارع الحضرية - سيئون</h3>
-                        <p>مراجعة وتدقيق المخططات المساحية المعقدة وحل تداخلات المناسيب والشبكة الطرقية الحضرية.</p>
+                        <h3>قناة نيو فيوتشر على واتساب</h3>
+                        <p>تابع أحدث الفيديوهات والحلول الميدانية والتقنية مباشرة على جوالك.</p>
                     </div>
-                </div>
+                </a>
             </div>
 
-            <!-- Project 3: img4.jpg -->
-            <div class="project-card">
-                <div class="project-img-box" onclick="openLightbox('img4.jpg', 'مشروع سفلتة طريق عقبة رحاب – الفرضحة بطول 33 كم')">
-                    <span class="zoom-hint">🔍 تكبير الصورة</span>
-                    <img src="img4.jpg" alt="مشروع عقبة رحاب" loading="lazy">
-                </div>
-                <div class="project-info">
-                    <div>
-                        <span class="project-meta">بطول 33 كم • تضاريس جبلية وعرة</span>
-                        <h3>مشروع طريق عقبة رحاب</h3>
-                        <p>قيادة أعمال الهندسة والمساحة وتوقيع المسارات وحساب الكميات المنفذة بدقة متناهية.</p>
-                    </div>
-                </div>
+            <div class="socials-grid">
+                <a href="https://www.youtube.com/@NewFutureEng" target="_blank" rel="noopener noreferrer" class="social-tile">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="#ff3b3b"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+                    <div>يوتيوب<small>@NewFutureEng</small></div>
+                </a>
+                <a href="https://www.facebook.com/lotfi.newfuture" target="_blank" rel="noopener noreferrer" class="social-tile">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="#3b82f6"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.23.2 2.23.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg>
+                    <div>فيسبوك<small>lotfi.newfuture</small></div>
+                </a>
+                <a href="https://www.instagram.com/lotfi_newfuture" target="_blank" rel="noopener noreferrer" class="social-tile">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="#ec4899"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23c1.27-.06 1.65-.07 4.85-.07zm0 3.67a6.17 6.17 0 1 0 0 12.34 6.17 6.17 0 0 0 0-12.34zm0 10.17a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.41-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg>
+                    <div>إنستغرام<small>@lotfi_newfuture</small></div>
+                </a>
+                <a href="https://www.tiktok.com/@lotfi_newfuture" target="_blank" rel="noopener noreferrer" class="social-tile">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="#00E5FF"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+                    <div>تيك توك<small>@lotfi_newfuture</small></div>
+                </a>
+                <a href="https://wa.me/967773725655" target="_blank" rel="noopener noreferrer" class="social-tile">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="#25D366"><path d="M12.03 2C6.5 2 2 6.48 2 12c0 1.96.56 3.79 1.53 5.33L2 22l4.81-1.5A10 10 0 0 0 12.03 22C17.55 22 22 17.52 22 12S17.55 2 12.03 2zm5.82 14.12c-.25.7-1.45 1.34-2 1.42-.52.08-1.18.11-1.9-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5-4.38-5.15-4.58-.15-.2-1.23-1.64-1.23-3.13s.78-2.22 1.06-2.52c.28-.3.61-.38.81-.38h.58c.19 0 .44-.07.69.52.25.6.86 2.1.94 2.25.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.54-.15.15-.31.31-.13.62.18.3.8 1.32 1.72 2.14 1.18 1.05 2.18 1.38 2.48 1.53.3.15.48.13.66-.08.18-.2.76-.89.96-1.19.2-.3.4-.25.68-.15.28.1 1.77.84 2.07.99.3.15.51.23.58.35.08.13.08.73-.17 1.43z"/></svg>
+                    <div>واتساب مباشر<small>لطلبات الخدمات</small></div>
+                </a>
+                <a href="mailto:A.LOTFE.Z@gmail.com" class="social-tile">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="#E5B842"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                    <div>البريد الرسمي<small>للشركات والرعايات</small></div>
+                </a>
             </div>
-
-            <!-- Project 4: img1.jpg -->
-            <div class="project-card">
-                <div class="project-img-box" onclick="openLightbox('img1.jpg', 'مشروع سفلتة طريق عقبة كتبة – السلاسل - حوارم بطول 14 كم')">
-                    <span class="zoom-hint">🔍 تكبير الصورة</span>
-                    <img src="img1.jpg" alt="مشروع عقبة كتبة" loading="lazy">
-                </div>
-                <div class="project-info">
-                    <div>
-                        <span class="project-meta">بطول 14 كم • المرحلة الأولى</span>
-                        <h3>مشروع عقبة كتبة – حوارم</h3>
-                        <p>الإشراف المباشر على أعمال الردميات والطبقات الترابية والأسفلتية وضبط استواء المسارات.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Project 5: img2.jpg -->
-            <div class="project-card">
-                <div class="project-img-box" onclick="openLightbox('img2.jpg', 'مشروع الصيانة الطارئة لطريق عصم – ثمود – رماه بطول 260 كم')">
-                    <span class="zoom-hint">🔍 تكبير الصورة</span>
-                    <img src="img2.jpg" alt="طريق عصم - ثمود - رماه" loading="lazy">
-                </div>
-                <div class="project-info">
-                    <div>
-                        <span class="project-meta">بطول 260 كم • صيانة طارئة ومسوحات</span>
-                        <h3>طريق عصم - ثمود - رماه</h3>
-                        <p>إجراء المسوحات الميدانية لتقييم الأضرار وتصميم الحلول الهندسية العاجلة والإشراف على الترميم.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Career Record Timeline -->
-    <section id="experience">
-        <div class="section-header">
-            <h2>السجل <span>المهني والخبرات</span></h2>
-            <p>مسيرة عملية متدرجة في قيادة المشاريع الهندسية والمساحية مع كبرى المؤسسات والجهات الاستشارية.</p>
-        </div>
-
-        <div class="timeline">
-            <div class="timeline-item">
-                <span class="timeline-date">يوليو 2025 – فبراير 2026</span>
-                <h3>مهندس مشروع ومساح | مؤسسة علي حسين مبارك وإخوانه</h3>
-                <p>الإشراف الفني والميداني الشامل وإدارة أعمال المساحة الدقيقة على مشروع سفلتة طريق عقبة الحبيب شهاب الدين - المرحلة الأولى بمديرية تريم.</p>
-            </div>
-
-            <div class="timeline-item">
-                <span class="timeline-date">أكتوبر 2023 – مايو 2025</span>
-                <h3>مهندس استشاري مساحة | صندوق صيانة الطرق - عدن</h3>
-                <p>استشاري مساحة في مشروع تأهيل الشوارع الحضرية بمديرية سيئون، ومراجعة وتدقيق المخططات المساحية ومطابقة التنفيذ للمواصفات الفنية.</p>
-            </div>
-
-            <div class="timeline-item">
-                <span class="timeline-date">فبراير 2023 – سبتمبر 2023</span>
-                <h3>مهندس مشروع | محافظة حضرموت - المكلا</h3>
-                <p>إدارة وتنفيذ مشروع بناء عمارة سكنية بالمكلا، والإشراف على مراقبة الجودة والتشطيبات النهائية وفق المعايير الهندسية.</p>
-            </div>
-
-            <div class="timeline-item">
-                <span class="timeline-date">مارس 2021 – يناير 2023</span>
-                <h3>مهندس مشروع ومساح | مجموعة العمودي للمقاولات</h3>
-                <p>قيادة أعمال الهندسة والمساحة وحساب الكميات وإعداد التقارير الدورية في مشروع سفلتة طريق عقبة رحاب – الفرضحة بطول 33 كم في تضاريس جبلية وعرة.</p>
-            </div>
-
-            <div class="timeline-item">
-                <span class="timeline-date">نوفمبر 2019 – مارس 2021</span>
-                <h3>مهندس مشروع ومساح | مجموعة العمودي للمقاولات</h3>
-                <p>الإشراف المباشر على أعمال الردميات والطبقات الترابية والأسفلتية وأعمال المساحة في مشروع سفلتة طريق عقبة كتبة – السلاسل - حوارم المرحلة الأولى بطول 14 كم.</p>
-            </div>
-
-            <div class="timeline-item">
-                <span class="timeline-date">أكتوبر 2018 – نوفمبر 2019</span>
-                <h3>مهندس تصميم ومساحة وإشراف | مجموعة العمودي للمقاولات</h3>
-                <p>المسوحات الميدانية وتقييم الأضرار وتصميم الحلول الهندسية العاجلة لمشروع الصيانة الطارئة لطريق عصم – ثمود – رماه بطول 260 كم.</p>
-            </div>
-
-            <div class="timeline-item">
-                <span class="timeline-date">أغسطس 2018 – نوفمبر 2018</span>
-                <h3>مهندس تصميم ومساحة وإشراف | عمل خاص</h3>
-                <p>تصميم وإشراف وأعمال المساحة لمشروع الصرف الصحي الإسعافي لمسجد البقيع بمنطقة الردود.</p>
-            </div>
-
-            <div class="timeline-item">
-                <span class="timeline-date">أبريل 2018 – يوليو 2018</span>
-                <h3>مهندس مساح | لجنة محلية</h3>
-                <p>قيادة الأعمال المساحية لمشروع الصرف الصحي الإسعافي بمدينة تريم بطول 4 كم.</p>
-            </div>
-
-            <div class="timeline-item">
-                <span class="timeline-date">2017 – مارس 2018</span>
-                <h3>مهندس مشرف ومصمم ومساح | مكتب تكنو عمارة للاستشارات الهندسية</h3>
-                <p>الإشراف والتصميم الهندسي وتدريب المكاتب والكوادر الهندسية على استخدام أجهزة محطة الأرصاد المتكاملة (Total Station).</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Secondary Hub: Channel Video Resources (Sub-section linked to videos) -->
-    <section id="prompts">
-        <div class="resources-box">
-            <div class="section-header" style="margin-bottom: 1.8rem;">
-                <h2>📂 ملحقات وأدوات <span>قناة نيو فيوتشر</span></h2>
-                <p>ركن فرعي مخصص لمتابعي القناة لتحميل الأدوات، القوالب، والأوامر البرمجية المشروحة في الفيديوهات التعليمية.</p>
-            </div>
-
-            <!-- Video Resource 1: Automation Prompts (Collapsible) -->
-            <details class="resource-item" id="automation-details">
-                <summary class="resource-summary">
-                    <span>⚡ ملحقات فيديو الأتمتة: القالب الشامل لبناء أي نظام أتمتة خاص بك بالذكاء الاصطناعي (4 أوامر متسلسلة)</span>
-                    <span class="resource-badge">اضغط للفتح والنسخ ⬇</span>
-                </summary>
-                <div class="resource-body">
-                    <div class="instructions-banner">
-                        <strong>💡 كيف تبني نظامك الخاص (أياً كانت فكرتك) بدون أخطاء؟</strong><br>
-                        صُممت هذه الأوامر الأربعة لتناسب <strong>أي فكرة تخطر ببالك</strong> (أتمتة تقارير، ترتيب وفرز آلاف الصور والملفات، محاسبة، إدارة مخزون، وغيرها). افتح محادثة جديدة في (Gemini أو ChatGPT أو Claude)، انسخ <strong>الأمر الأول</strong> واكتب فكرتك بين القوسين المخصصين، ولا تنتقل للأمر التالي إلا بعد انتهاء الذكاء الاصطناعي من المرحلة التي قبلها!
-                    </div>
-                    <div class="prompts-grid">
-                        <div class="prompt-card">
-                            <div>
-                                <h4>1. المرحلة الأولى: هندسة الفكرة وهيكل النظام (بدون كود)</h4>
-                                <div class="prompt-text" id="p1">أريدك أن تتصرف كمهندس أنظمة خبير ومستشار في أتمتة المهام البرمجية (Python & Local Automation Architect).
-أنا لستُ مبرمجاً، وهدفي هو بناء نظام أتمتة محلي يعمل على جهازي (ويندوز) بضغطة زر وبدون إنترنت لتنفيذ المهمة التالية:
-[اكتب فكرتك هنا بالتفصيل.. مثال: أريد نظاماً يقرأ بيانات عملي اليومي من ملف إكسل بسيط ويولّد تقارير PDF منسقة مع الصور ويحدث لوحة التتبع / أو: أريد نظاماً يفرز آلاف الصور والفيديوهات المنقولة من الجوال ويرتبها بالتاريخ ويعزل صور الإعلانات تلقائياً].
-
-لتجنب الأخطاء البرمجية والتشتت، التزم بالقواعد الصارمة التالية في هذا الرد:
-1. لا تكتب أي كود برمجي نهائياً في هذه المرحلة.
-2. حلل فكرتي ورتبها هندسياً إلى: (المدخلات المطلوبة مني، خطوات المعالجة التي سيقوم بها النظام، والمخرجات النهائية).
-3. صمم لي "هيكل المجلدات والملفات" الذي سنحتاجه على سطح المكتب (وإذا كانت فكرتي تحتاج جداول Excel أو Word، حدد لي أسماء الملفات والأعمدة المطلوبة بدقة).
-4. قسّم بناء هذا النظام إلى "مراحل برمجية صغيرة ومتسلسلة" بحيث نبرمج ونختبر كل جزء على حدة، ثم اسألني إذا كنتُ موافقاً على هذا الهيكل لنبدأ ببرمجة الجزء الأول.</div>
-                            </div>
-                            <button class="copy-btn" onclick="copyPrompt('p1', this)">📋 نسخ الأمر الأول</button>
-                        </div>
-
-                        <div class="prompt-card">
-                            <div>
-                                <h4>2. المرحلة الثانية: برمجة المحرك الأساسي (الجزء الأول فقط)</h4>
-                                <div class="prompt-text" id="p2">ممتاز، أنا موافق على الهيكل الذي صممته. الآن سنبدأ ببرمجة (المرحلة الأولى / المحرك الأساسي فقط) من النظام، ولا تنتقل للمراحل الأخرى حتى نختبر هذا الجزء ونتأكد من نجاحه.
-
-لتجنب الأخطاء البرمجية الشائعة، يجب أن يلتزم الكود الذي ستكتبه بالشروط التالية نصاً:
-1. استيراد كافة المكتبات: استورد جميع المكتبات البرمجية المطلوبة في أول سطر من الكود دون استثناء (لتجنب أخطاء NameError).
-2. دعم اللغة العربية والمسارات: استخدم مكتبات (os أو pathlib) للتعامل مع مسارات المجلدات والملفات بشكل نسبي (Relative Paths) يعمل في أي مكان على جهازي، وتأكد من دعم قراءة وكتابة النصوص والملفات العربية بترميز (UTF-8).
-3. الحفاظ على التنسيقات والصور: إذا كان النظام يتعامل مع ملفات Excel أو Word أو صور، فلا تسمح للكود بتخريب عرض الأعمدة أو ارتفاع الصفوف أو تشويه أبعاد الصور (استخدم أدوات القياس الدقيقة مثل TwoCellAnchor في مكتبة openpyxl).
-4. دليل التثبيت والتشغيل للمبتدئين: اكتب لي في نهاية ردك أمراً واحداً لتثبيت المكتبات المطلوبة عبر (pip install)، واشرح لي في سطرين بأسلوب مبسط كيف أحفظ هذا الكود في ملف نصي وأغير امتداده إلى (.py) لتجربته الآن.</div>
-                            </div>
-                            <button class="copy-btn" onclick="copyPrompt('p2', this)">📋 نسخ الأمر الثاني</button>
-                        </div>
-
-                        <div class="prompt-card">
-                            <div>
-                                <h4>3. المرحلة الثالثة: التوسعة، الأرشفة الذكية، ومنع الأخطاء</h4>
-                                <div class="prompt-text" id="p3">لقد جربتُ المحرك الأساسي ويعمل بنجاح. الآن نريد الانتقال لبرمجة (المرحلة التالية من نظامنا) وإضافة دروع الحماية والأرشفة الذكية للمشروع.
-
-التزم في الكود الجديد بإضافة المميزات الوقائية التالية:
-1. الأرشفة التلقائية (Smart Archiving): بعد انتهاء النظام من معالجة ملفات أو صور اليوم، اجعله ينقل المدخلات أو الصور المعالجة تلقائياً إلى مجلد أرشيف فرعي منظم بالتاريخ (Archive)، لحماية مجلد العمل من التضخم والتكرار.
-2. منع تكرار العمليات (Duplicate Prevention): أضف فحصاً ذكياً يتأكد من عدم معالجة نفس الملف أو البند مرتين، مع تنبيهي إذا كان العمل مسجلاً مسبقاً.
-3. صائد الأخطاء بالعربية (Error Handling): غلّف العمليات الحساسة في الكود ببلوكات (try / except)؛ بحيث لو كان هناك ملف إكسل مفتوح بالخطأ أو صورة مفقودة، لا ينهار البرنامج، بل يطبع لي رسالة تنبيه واضحة باللغة العربية تخبرني بسبب المشكلة وكيف أحلها.
-4. التكامل التام: تأكد أن هذا الكود يتوافق 100% مع أسماء الملفات والمجلدات التي اعتمدناها في المرحلة السابقة.</div>
-                            </div>
-                            <button class="copy-btn" onclick="copyPrompt('p3', this)">📋 نسخ الأمر الثالث</button>
-                        </div>
-
-                        <div class="prompt-card">
-                            <div>
-                                <h4>4. المرحلة الرابعة: لوحة التحكم بضغطة زر (بدون إنترنت)</h4>
-                                <div class="prompt-text" id="p4">الآن اكتملت سكربتات النظام وتعمل بنجاح. في هذه المرحلة الأخيرة، أريدك أن تصنع لي "واجهة تشغيل شاملة" عبارة عن ملف باتش (Main_Menu.bat) يجمع كل مهام النظام في قائمة تحكم واحدة أنيقة تعمل على جهازي بضغطة زر وبدون إنترنت (مع واجهة رسومية بسيطة باستخدام مكتبة tkinter المدمجة في بايثون أو قائمة نصية احترافية).
-
-لتجنب أخطاء نظام الويندوز وإغلاق الشاشة المفاجئ، التزم بالآتي حرفياً:
-1. دعم اللغة العربية في ويندوز: يجب أن يبدأ ملف الـ (.bat) بالأمر (chcp 65001 >nul) لضمان عدم ظهور الحروف العربية كرموز غريبة أو مقلوبة.
-2. حماية أوامر الدوس: لا تستخدم علامة (&) داخل جمل الطباعة (echo) لأن الويندوز يعتبرها أمراً برمجياً مما يسبب انهيار القائمة.
-3. النسخ الاحتياطي التلقائي (Auto-Backup): قبل تنفيذ أي خيار يطلبه المستخدم من القائمة، يجب أن يقوم النظام تلقائياً بنسخ ملفات البيانات الأساسية إلى مجلد (Archive/Backups) مع تاريخ ووقت النسخة، لضمان عدم ضياع أي بيانات أبداً.
-4. بقاء الشاشة مفتوحة: استخدم نظام (goto) لفصل الأوامر، وضع أمر (pause) بعد كل عملية حتى لا تغلق الشاشة السوداء فجأة، وليتمكن المستخدم من قراءة رسالة النجاح أو الخطأ قبل العودة للقائمة الرئيسية.
-5. اشرح لي في النهاية كيف أحفظ هذا الملف بصيغة (Main_Menu.bat) وكيف أشغله بضغطة زر.</div>
-                            </div>
-                            <button class="copy-btn" onclick="copyPrompt('p4', this)">📋 نسخ الأمر الرابع</button>
-                        </div>
-                    </div>
-                </div>
-            </details>
-
-            <!-- Video Resource 2: Surveying Series -->
-            <details class="resource-item">
-                <summary class="resource-summary">
-                    <span>🎯 سلسلة أسرار المساحة الميدانية: قبل أن تضغط أي زر (شروحات الفيديو)</span>
-                    <span class="resource-badge">مشاهدة السلسلة ⬇</span>
-                </summary>
-                <div class="resource-body">
-                    <p style="margin-bottom:1rem;color:var(--text-muted);">لمتابعة سلسلة أساسيات المساحة الميدانية واحتراف جهاز التوتال ستيشن من المرحلة الصفرية على قناة نيو فيوتشر:</p>
-                    <a href="https://www.youtube.com/watch?v=WnrXinZzxZg" target="_blank" class="btn btn-gold">▶️ مشاهدة الحلقة الأولى: ما هو التوتال ستيشن؟ (من المتر إلى الليزر)</a>
-                </div>
-            </details>
-        </div>
-    </section>
-
-    <!-- Lightbox Modal -->
-    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
-        <button class="lightbox-close" onclick="closeLightbox()">✕</button>
-        <img id="lightbox-img" src="" alt="صورة المشروع">
-        <div class="lightbox-caption" id="lightbox-caption"></div>
-    </div>
-
-    <!-- Floating WhatsApp CTA -->
-    <a href="https://wa.me/967773725655?text=السلام%20عليكم%20باشمهندس%20لطفي،%20أود%20التواصل%20معكم" target="_blank" class="floating-wa">
-        💬 تواصل مباشر
-    </a>
+        </section>
+    </main>
 
     <!-- Footer -->
     <footer>
-        <h2>م. لطفي علي سالم مؤمن | منصة نيو فيوتشر</h2>
+        <h2 style="font-size:1.35rem;font-weight:900;">م. لطفي علي سالم مؤمن | منصة نيو فيوتشر</h2>
         <div class="footer-slogan">"نضبط الرؤية، ونبدأ."</div>
-        <div class="footer-contacts">
-            <a href="https://wa.me/967773725655" target="_blank" class="btn btn-gold">💬 واتساب: 00967773725655</a>
-            <a href="https://www.youtube.com/@NewFutureEng" target="_blank" class="btn btn-cyan">▶️ قناة نيو فيوتشر على يوتيوب</a>
+        <div style="display:flex;justify-content:center;gap:0.85rem;flex-wrap:wrap;">
+            <button type="button" class="btn btn-gold" onclick="openRequestModal()">💬 اطلب خدمة أو نظاماً</button>
+            <a href="https://t.me/NewFutureEng" target="_blank" rel="noopener noreferrer" class="btn btn-cyan">📢 قناة التليجرام</a>
             <a href="mailto:A.LOTFE.Z@gmail.com" class="btn btn-outline">✉️ A.LOTFE.Z@gmail.com</a>
         </div>
         <div class="copyright">
-            © 2026 جميع الحقوق محفوظة للمهندس لطفي علي سالم مؤمن | حضرموت - تريم
+            © 2026 جميع الحقوق محفوظة للمهندس لطفي علي سالم مؤمن — نيو فيوتشر | حضرموت - تريم
         </div>
     </footer>
 
-    <script>
-        // Scroll progress bar & header shadow
-        window.addEventListener("scroll", () => {
-            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
-            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-            const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
-            document.getElementById("scroll-progress").style.width = scrolled + "%";
+    <!-- Enhanced Lightbox Modal (With Prev/Next & Project Metadata) -->
+    <div class="modal-backdrop" id="lightbox" role="dialog" aria-modal="true" aria-label="معاينة الصورة">
+        <button type="button" class="modal-close" onclick="closeLightbox()" aria-label="إغلاق">✕</button>
+        <button type="button" class="lb-nav lb-prev" id="lb-prev" onclick="stepLightbox(-1)" aria-label="السابق">❯</button>
+        <button type="button" class="lb-nav lb-next" id="lb-next" onclick="stepLightbox(1)" aria-label="التالي">❮</button>
+        <div class="lb-stage" onclick="event.stopPropagation()">
+            <div id="lb-media"></div>
+            <div class="lb-info">
+                <div class="lb-counter" id="lb-counter"></div>
+                <h3 id="lb-title"></h3>
+                <div id="lb-meta" class="lb-meta"></div>
+                <p id="lb-desc"></p>
+            </div>
+        </div>
+    </div>
 
-            const header = document.getElementById("main-header");
-            if (winScroll > 40) {
-                header.classList.add("scrolled");
-            } else {
-                header.classList.remove("scrolled");
-            }
-        });
+    <!-- YouTube Cinema Modal -->
+    <div class="modal-backdrop" id="video-modal" role="dialog" aria-modal="true" aria-label="مشاهدة الفيديو">
+        <button type="button" class="modal-close" onclick="closeVideoModal()" aria-label="إغلاق الفيديو">✕</button>
+        <div class="video-modal-frame" onclick="event.stopPropagation()">
+            <iframe id="yt-iframe" src="" title="فيديو قناة نيو فيوتشر" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+    </div>
 
-        function closeNav() {
-            document.getElementById("main-nav").classList.remove("open");
-        }
+    <!-- Smart Quick WhatsApp Request Wizard Modal -->
+    <div class="modal-backdrop" id="request-modal" role="dialog" aria-modal="true" aria-label="نموذج طلب خدمة سريع">
+        <div class="wizard-card" onclick="event.stopPropagation()">
+            <button type="button" class="modal-close wizard-close" onclick="closeRequestModal()" aria-label="إغلاق">✕</button>
+            <div class="wizard-head">
+                <span class="section-kicker" style="margin-bottom:0.4rem;">⚡ طلب سريع ومباشر عبر واتساب</span>
+                <h3>جهّز طلبك في 15 ثانية</h3>
+                <p>اختر التفاصيل وسننشئ لك رسالة منظمة ومفصلة جاهزة للإرسال الفوري للمهندس لطفي.</p>
+            </div>
+            <form id="request-form" class="wizard-form">
+                <div class="form-group">
+                    <label for="req-type">1. نوع الخدمة المطلوبة</label>
+                    <select id="req-type">
+                        <option value="أتمتة أعمال وبناء نظام مخصص">⚡ أتمتة أعمال وبناء نظام مخصص</option>
+                        <option value="الإشراف الهندسي وإدارة المشاريع">🏗️ الإشراف الهندسي وإدارة المشاريع</option>
+                        <option value="التصميم والتحليل الإنشائي">📐 التصميم والتحليل الإنشائي (ETABS/SAFE)</option>
+                        <option value="أعمال المساحة والرفع والتوقيع">🎯 أعمال المساحة والرفع والتوقيع</option>
+                        <option value="حساب الكميات والمستخلصات Civil 3D">📊 حساب الكميات والمستخلصات (Civil 3D)</option>
+                        <option value="استشارة هندسية أو تدريب مساحة">🎓 استشارة هندسية أو تدريب مساحة</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="req-mode">2. نطاق التنفيذ / الموقع</label>
+                    <select id="req-mode">
+                        <option value="عن بُعد (أونلاين)">🌐 عن بُعد (أونلاين — الخليج والعالم العربي)</option>
+                        <option value="ميداني (حضرموت - اليمن)">📍 ميداني (حضرموت – اليمن)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="req-details">3. وصف مختصر لفكرتك أو مشروعك (اختياري)</label>
+                    <textarea id="req-details" rows="3" placeholder="مثال: لدي قوالب تقارير يومية بالإكسل أريد أتمتتها / أو أحتاج حساب كميات طريق بطول..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-gold" style="width:100%;">💬 إرسال الطلب المنظّم عبر واتساب</button>
+            </form>
+        </div>
+    </div>
 
-        // Auto-open prompts accordion if visitor arrives via #prompts link
-        function checkHash() {
-            if (window.location.hash === "#prompts") {
-                const details = document.getElementById("automation-details");
-                if (details) details.open = true;
-            }
-        }
-        window.addEventListener("load", checkHash);
-        window.addEventListener("hashchange", checkHash);
+    <!-- Floating Quick Request Button -->
+    <button type="button" class="floating-wa" onclick="openRequestModal()" aria-label="اطلب خدمة أو نظاماً">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.03 2C6.5 2 2 6.48 2 12c0 1.96.56 3.79 1.53 5.33L2 22l4.81-1.5A10 10 0 0 0 12.03 22C17.55 22 22 17.52 22 12S17.55 2 12.03 2zm5.82 14.12c-.25.7-1.45 1.34-2 1.42-.52.08-1.18.11-1.9-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5-4.38-5.15-4.58-.15-.2-1.23-1.64-1.23-3.13s.78-2.22 1.06-2.52c.28-.3.61-.38.81-.38h.58c.19 0 .44-.07.69.52.25.6.86 2.1.94 2.25.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.54-.15.15-.31.31-.13.62.18.3.8 1.32 1.72 2.14 1.18 1.05 2.18 1.38 2.48 1.53.3.15.48.13.66-.08.18-.2.76-.89.96-1.19.2-.3.4-.25.68-.15.28.1 1.77.84 2.07.99.3.15.51.23.58.35.08.13.08.73-.17 1.43z"/></svg>
+        <span>اطلب خدمة / نظام</span>
+    </button>
 
-        // Copy prompt function
-        function copyPrompt(elementId, btnElement) {
-            const text = document.getElementById(elementId).innerText;
-            navigator.clipboard.writeText(text).then(() => {
-                const originalText = btnElement.innerText;
-                btnElement.innerText = "✅ تم النسخ بنجاح!";
-                btnElement.classList.add("copied");
-                setTimeout(() => {
-                    btnElement.innerText = originalText;
-                    btnElement.classList.remove("copied");
-                }, 2500);
-            });
-        }
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-        // Lightbox functions for project gallery
-        function openLightbox(imgSrc, captionText) {
-            document.getElementById("lightbox-img").src = imgSrc;
-            document.getElementById("lightbox-caption").innerText = captionText;
-            document.getElementById("lightbox").classList.add("open");
-        }
-
-        function closeLightbox() {
-            document.getElementById("lightbox").classList.remove("open");
-        }
-    </script>
+    <script src="data.js"></script>
+    <script src="app.js"></script>
 </body>
 </html>
