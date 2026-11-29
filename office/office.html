@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المكتب المرئي — نيو فيوتشر | موظفو أتمتة بمهام حقيقية</title>
+<link rel="stylesheet" href="office.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏢</text></svg>">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">🏢</span>
+    <div>
+      <h1>المكتب المرئي</h1>
+      <p>موظفو أتمتة ينجزون مهاماً حقيقية — نيو فيوتشر</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <span id="engine-chip" class="chip">جارٍ الاتصال…</span>
+    <button id="btn-shift" class="btn primary">▶ بدء الوردية</button>
+    <button id="btn-reset" class="btn ghost">⟲ تصفير</button>
+  </div>
+</header>
+
+<div id="offline-banner" class="banner hidden">
+  ⚠️ يعمل الآن في <b>وضع العرض</b> (الخادم غير مشغّل). شغّل <code>python office/server.py</code> لتفعيل المهام الحقيقية وتوليد الملفات.
+</div>
+
+<section class="stats" id="stats">
+  <div class="stat"><b id="s-tasks">0</b><span>مهمة منجزة</span></div>
+  <div class="stat"><b id="s-files">0</b><span>ملف مُخرَج</span></div>
+  <div class="stat"><b id="s-risks">0</b><span>مخاطرة</span></div>
+  <div class="stat"><b id="s-rfi">0</b><span>طلب استلام</span></div>
+  <div class="stat"><b id="s-cost">$0</b><span>تكلفة النماذج</span></div>
+  <div class="stat wide"><b id="s-phase">في انتظار الأمر</b><span>حالة الوردية</span></div>
+</section>
+
+<main class="layout">
+
+  <!-- ============ لوحة المهام ============ -->
+  <section class="panel board">
+    <h2>لوحة المهام</h2>
+    <div class="board-cols">
+      <div class="col" data-status="قيد التنفيذ"><h3>قيد التنفيذ</h3><div class="col-body" id="col-doing"></div></div>
+      <div class="col" data-status="بانتظار المراجعة"><h3>بانتظار المراجعة</h3><div class="col-body" id="col-review"></div></div>
+      <div class="col" data-status="معتمد"><h3>معتمد</h3><div class="col-body" id="col-done"></div></div>
+    </div>
+  </section>
+
+  <!-- ============ قاعة المكتب ============ -->
+  <section class="panel floor-panel">
+    <h2>قاعة العمل <small id="floor-hint">— 7 موظفين أتمتة</small></h2>
+    <div class="floor" id="floor"></div>
+
+    <h2 class="mt">سجل الأحداث المباشر</h2>
+    <div class="log" id="log"></div>
+  </section>
+
+  <!-- ============ المخرجات ============ -->
+  <section class="panel outputs">
+    <h2>المخرجات المُنتَجة</h2>
+    <div id="files" class="files"><p class="muted">لم تُنتَج ملفات بعد — شغّل الوردية.</p></div>
+
+    <h2 class="mt">ذاكرة الفريق</h2>
+    <div id="memory" class="memory"><p class="muted">لا توجد ذاكرة بعد.</p></div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <span>النموذج يعمل بمحرك محلي بدون إنترنت افتراضياً، ويمكن ربطه بمفتاح مجاني (Gemini أو Groq) للحصول على سرد أذكى.</span>
+</footer>
+
+<script src="office.js"></script>
+</body>
+</html>
