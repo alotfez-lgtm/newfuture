@@ -63,11 +63,11 @@ window.SITE_DATA = {
             id: "vid-build-system",
             category: "ai",
             categoryLabel: "المهندس الذكي • أتمتة AI",
-            status: "قريباً على القناة",
-            title: "كيف تبني نظام أتمتة بالذكاء الاصطناعي خطوة بخطوة (بدون برمجة!)",
+            status: "منشور على القناة",
+            title: "كيف تبني نظام أتمتة بالذكاء الاصطناعي خطوة بخطوة (بدون برمجة!) | تطبيق عملي كامل",
             summary: "تطبيق عملي كامل من الصفر: كيف تحوّل فكرتك إلى نظام برمجي متكامل، تصلح الأخطاء، ترقّيه من الشاشة السوداء إلى واجهة احترافية، وتحمي حقوقك كملف .exe.",
-            youtubeId: "",
-            youtubeUrl: "https://www.youtube.com/@NewFutureEng"
+            youtubeId: "wQaGqXmXS6w",
+            youtubeUrl: "https://www.youtube.com/watch?v=wQaGqXmXS6w"
         },
         {
             id: "vid-reports",
