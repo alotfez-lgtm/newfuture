@@ -51,6 +51,18 @@ function getBlueprintSVG(type) {
     return svgs[type] || svgs.road;
 }
 
+const CASE_STUDIES = {
+    'reports-system': {
+        badge: '📄 دراسة حالة حقيقية',
+        title: 'منظومة أتمتة التقارير الهندسية وطلبات الـ RFI',
+        subtitle: 'نموذج عملي لمشروع خطوط كهرباء (OHTL) — قابل للتفصيل على قوالب أي شركة',
+        problem: 'كانت فرق الإشراف تقضي ساعات يومياً في جمع صور الموقع، ضبط مقاساتها داخل خلايا إكسل دون تشويه، وتكرار إعداد التقارير اليومية والأسبوعية والشهرية وطلبات الفحص والاستلام (RFI) يدوياً مع احتمالية الأخطاء والتكرار.',
+        solution: 'بناء منظومة محلية تعمل 100% بدون إنترنت (Excel + Word + PDF) تعتمد على إدخال يومي واحد فقط: تنسّق الصور تلقائياً داخل القالب الرسمي، تحدّث لوحة التتبع وسجل المخاطر، وتصدر تقارير وملفات PDF وRFI جاهزة للطباعة والأرشفة بالتاريخ.',
+        result: 'اختصار نحو 90% من وقت الإعداد والروتين اليومي، ضمان خصوصية تامة لبيانات الشركة على جهاز العميل فقط، وقابلية كاملة لإعادة التفصيل على شعارات وجداول أي شركة مقاولات أو مكتب هندسي.',
+        requestType: 'أتمتة أعمال وبناء نظام مخصص'
+    }
+};
+
 /* 1. Render Smart Systems */
 function renderSystems() {
     const container = document.getElementById('systems-container');
@@ -72,9 +84,12 @@ function renderSystems() {
                             ${sys.features.map(f => `<li>${f}</li>`).join('')}
                         </ul>
                     </div>
-                    <a href="https://wa.me/${DATA.whatsappNumber}?text=${encodeURIComponent(sys.waMsg)}" target="_blank" rel="noopener noreferrer" class="btn ${sys.badgeColor === 'cyan' ? 'btn-cyan' : 'btn-gold'}" style="width:100%;">
-                        💬 ${sys.ctaText}
-                    </a>
+                    <div>
+                        <a href="https://wa.me/${DATA.whatsappNumber}?text=${encodeURIComponent(sys.waMsg)}" target="_blank" rel="noopener noreferrer" class="btn ${sys.badgeColor === 'cyan' ? 'btn-cyan' : 'btn-gold'}" style="width:100%;">
+                            💬 ${sys.ctaText}
+                        </a>
+                        ${CASE_STUDIES[sys.id] ? `<button type="button" class="sys-secondary-btn" onclick="openCaseStudy('${sys.id}')">📖 دراسة حالة: المشكلة ← الحل ← النتيجة</button>` : ''}
+                    </div>
                 </div>
             </div>
         </article>
@@ -397,23 +412,89 @@ function closeRequestModal() {
     document.body.style.overflow = '';
 }
 
+/* Case Study & Privacy Modals */
+function openCaseStudy(sysId) {
+    const cs = CASE_STUDIES[sysId];
+    if (!cs) return;
+    document.getElementById('cs-badge').textContent = cs.badge;
+    document.getElementById('cs-title').textContent = cs.title;
+    document.getElementById('cs-subtitle').textContent = cs.subtitle;
+    document.getElementById('cs-problem').textContent = cs.problem;
+    document.getElementById('cs-solution').textContent = cs.solution;
+    document.getElementById('cs-result').textContent = cs.result;
+    document.getElementById('cs-cta-btn').onclick = () => {
+        closeCaseStudy();
+        openRequestModal(cs.requestType);
+    };
+    document.getElementById('case-study-modal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+    trackEvent('case_study_open', { system_id: sysId });
+}
+
+function closeCaseStudy() {
+    document.getElementById('case-study-modal').classList.remove('open');
+    document.body.style.overflow = '';
+}
+
+function openPrivacyModal() {
+    document.getElementById('privacy-modal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+}
+
+function closePrivacyModal() {
+    document.getElementById('privacy-modal').classList.remove('open');
+    document.body.style.overflow = '';
+}
+
+/* UTM / Traffic Source Attribution (stored for current session) */
+function captureTrafficSource() {
+    try {
+        const params = new URLSearchParams(window.location.search);
+        const utmSource = params.get('utm_source');
+        const utmMedium = params.get('utm_medium');
+        if (utmSource) {
+            sessionStorage.setItem('nf_utm_source', utmSource.trim().slice(0, 60));
+            if (utmMedium) sessionStorage.setItem('nf_utm_medium', utmMedium.trim().slice(0, 60));
+        } else if (!sessionStorage.getItem('nf_utm_source') && document.referrer) {
+            const refUrl = new URL(document.referrer);
+            if (refUrl.hostname && refUrl.hostname !== window.location.hostname) {
+                sessionStorage.setItem('nf_utm_source', refUrl.hostname.replace(/^www\./, ''));
+            }
+        }
+    } catch (_) { /* ignore storage/URL errors */ }
+}
+
+function getTrafficSource() {
+    try {
+        return sessionStorage.getItem('nf_utm_source') || '';
+    } catch (_) {
+        return '';
+    }
+}
+
 document.getElementById('request-form').addEventListener('submit', (e) => {
     e.preventDefault();
     const type = document.getElementById('req-type').value;
     const mode = document.getElementById('req-mode').value;
+    const templates = document.getElementById('req-templates')?.value || '';
     const details = document.getElementById('req-details').value.trim();
+    const source = getTrafficSource();
 
     let msg = `السلام عليكم م. لطفي (موقع نيو فيوتشر)\n`;
     msg += `🔹 نوع الطلب: ${type}\n`;
     msg += `🔹 نطاق التنفيذ: ${mode}\n`;
-    if (details) msg += `🔹 التفاصيل: ${details}`;
+    if (templates) msg += `🔹 القوالب والملفات الحالية: ${templates}\n`;
+    if (details) msg += `🔹 التفاصيل: ${details}\n`;
+    if (source) msg += `🔹 المصدر: ${source}`;
 
     trackEvent('whatsapp_lead_click', {
         lead_source: 'request_wizard',
         service_type: type,
-        execution_mode: mode
+        execution_mode: mode,
+        has_templates: templates,
+        utm_source: source || 'direct'
     });
-    window.open(`https://wa.me/${DATA.whatsappNumber}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+    window.open(`https://wa.me/${DATA.whatsappNumber}?text=${encodeURIComponent(msg.trim())}`, '_blank', 'noopener,noreferrer');
     closeRequestModal();
 });
 
@@ -421,6 +502,8 @@ document.getElementById('request-form').addEventListener('submit', (e) => {
 document.getElementById('lightbox').addEventListener('click', closeLightbox);
 document.getElementById('video-modal').addEventListener('click', closeVideoModal);
 document.getElementById('request-modal').addEventListener('click', closeRequestModal);
+document.getElementById('case-study-modal').addEventListener('click', closeCaseStudy);
+document.getElementById('privacy-modal').addEventListener('click', closePrivacyModal);
 
 document.addEventListener('keydown', (e) => {
     const lbOpen = document.getElementById('lightbox').classList.contains('open');
@@ -428,6 +511,8 @@ document.addEventListener('keydown', (e) => {
         closeLightbox();
         closeVideoModal();
         closeRequestModal();
+        closeCaseStudy();
+        closePrivacyModal();
     } else if (lbOpen && e.key === 'ArrowLeft') {
         stepLightbox(1);
     } else if (lbOpen && e.key === 'ArrowRight') {
@@ -469,7 +554,9 @@ function updateROI() {
     document.getElementById('roi-yearly-days').textContent = yearlyDays.toLocaleString('en-US');
     document.getElementById('roi-saved-hours').textContent = `${savedHours.toLocaleString('en-US')} ساعة`;
 
-    const waMsg = `السلام عليكم م. لطفي، حسبت في موقعك أنني أخسر نحو ${yearlyHours} ساعة سنوياً (${yearlyDays} يوم عمل) في الأعمال المتكررة، وأرغب في بناء نظام أتمتة مخصص لتوفير هذا الوقت.`;
+    const source = getTrafficSource();
+    let waMsg = `السلام عليكم م. لطفي، حسبت في موقعك أنني أخسر نحو ${yearlyHours} ساعة سنوياً (${yearlyDays} يوم عمل) في الأعمال المتكررة، وأرغب في بناء نظام أتمتة مخصص لتوفير هذا الوقت.`;
+    if (source) waMsg += `\n🔹 المصدر: ${source}`;
     document.getElementById('roi-wa-btn').href = `https://wa.me/${DATA.whatsappNumber}?text=${encodeURIComponent(waMsg)}`;
 }
 hoursInput.addEventListener('input', updateROI);
@@ -645,7 +732,8 @@ function showToast(msg) {
         if (lower.includes('wa.me/967773725655')) {
             trackEvent('whatsapp_lead_click', {
                 lead_source: link.id || link.closest('section')?.id || 'site_link',
-                link_url: href
+                link_url: href,
+                utm_source: getTrafficSource() || 'direct'
             });
             return;
         }
@@ -667,9 +755,45 @@ function showToast(msg) {
     });
 })();
 
+/* 12. Smart PWA Install Button & Offline-Ready Service Worker */
+(function initPWA() {
+    let deferredPrompt = null;
+    const installBtn = document.getElementById('install-app-btn');
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        if (installBtn) installBtn.classList.add('available');
+    });
+
+    if (installBtn) {
+        installBtn.addEventListener('click', () => {
+            if (!deferredPrompt) return;
+            deferredPrompt.prompt();
+            trackEvent('pwa_install_click', { utm_source: getTrafficSource() || 'direct' });
+            deferredPrompt.userChoice.finally(() => {
+                deferredPrompt = null;
+                installBtn.classList.remove('available');
+            });
+        });
+    }
+
+    window.addEventListener('appinstalled', () => {
+        if (installBtn) installBtn.classList.remove('available');
+        trackEvent('pwa_installed', {});
+    });
+
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register('sw.js').catch(() => {});
+        });
+    }
+})();
+
 window.addEventListener('hashchange', handlePromptDeepLink);
 
 /* Init All */
+captureTrafficSource();
 renderSystems();
 renderVideos('all');
 renderPrompts();
