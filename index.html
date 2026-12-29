@@ -101,12 +101,14 @@
       })(window, document, "clarity", "script", "100de0d8muk");
     </script>
 
+    <link rel="preload" as="image" href="profile.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
+    <a href="#main-content" class="skip-link">تخطَّ إلى المحتوى</a>
 
     <div id="scroll-progress" aria-hidden="true"></div>
 
@@ -137,7 +139,12 @@
         </nav>
     </header>
 
-    <main>
+    <main id="main-content">
+        <noscript>
+            <div class="noscript-banner">
+                يرجى تفعيل JavaScript لعرض معرض الأنظمة، ومختبر الأوامر الذكي، والمشاريع الهندسية. يمكنك التواصل مباشرة عبر <a href="https://wa.me/967773725655">واتساب</a> أو <a href="mailto:A.LOTFE.Z@gmail.com">البريد الرسمي</a>.
+            </div>
+        </noscript>
         <!-- Dual-Path Executive Hero -->
         <section class="hero" id="about">
             <canvas id="hero-canvas" aria-hidden="true"></canvas>
@@ -220,7 +227,7 @@
         <div class="trust-bar reveal">
             <span class="trust-label">جهات ومؤسسات عملتُ ضمن مشاريعها:</span>
             <div class="trust-items">
-                <span>صندوق صيانة الطرق – عدن</span>
+                <span>وحدة صيانة الطرق – عدن</span>
                 <span>مجموعة العمودي للمقاولات</span>
                 <span>مؤسسة علي حسين مبارك وإخوانه</span>
                 <span>مكتب تكنو عمارة للاستشارات</span>
@@ -499,13 +506,16 @@
             </div>
 
             <div class="filter-tabs" id="project-tabs">
-                <button type="button" class="tab-btn active" data-filter="all">الكل (10)</button>
+                <button type="button" class="tab-btn active" data-filter="all" id="projects-all-tab">الكل</button>
                 <button type="button" class="tab-btn" data-filter="roads">🛣️ الطرق والمساحة</button>
                 <button type="button" class="tab-btn" data-filter="supervision">🏗️ الإشراف الهندسي والتصميم</button>
                 <button type="button" class="tab-btn" data-filter="infra">⚡ البنية التحتية والكهرباء</button>
             </div>
 
             <div class="portfolio-grid" id="projects-container"></div>
+            <div style="text-align:center;margin-top:1.4rem;" id="toggle-projects-wrap">
+                <button type="button" class="btn btn-outline" id="toggle-projects-btn" onclick="toggleProjects()">عرض كامل المشاريع ⬇</button>
+            </div>
 
             <!-- Career Timeline (Loaded dynamically from data.js) -->
             <div class="section-header" style="margin-top:4rem;margin-bottom:2rem;">
@@ -660,7 +670,7 @@
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <script src="data.js"></script>
-    <script src="app.js"></script>
+    <script src="data.js?v=2"></script>
+    <script src="app.js?v=2"></script>
 </body>
 </html>
