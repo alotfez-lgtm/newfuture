@@ -96,29 +96,36 @@ function renderSystems() {
     `).join('');
 }
 
-/* 2. Render Channel Videos */
+/* 2. Render Channel Videos (With Real YouTube Thumbnails & Popup Player) */
 function renderVideos(filter) {
     const container = document.getElementById('videos-container');
     const list = filter === 'all' ? DATA.videos : DATA.videos.filter(v => v.category === filter);
-    container.innerHTML = list.map(v => `
+    container.innerHTML = list.map(v => {
+        const thumbUrl = v.youtubeId ? `https://i.ytimg.com/vi/${v.youtubeId}/mqdefault.jpg` : '';
+        return `
         <article class="video-card">
             <div>
+                ${thumbUrl ? `
+                    <button type="button" class="video-thumb-btn" onclick="openVideoModal('${v.youtubeId}')" aria-label="تشغيل فيديو: ${v.title}">
+                        <img src="${thumbUrl}" alt="${v.title}" width="320" height="180" loading="lazy" decoding="async">
+                        <span class="video-play-overlay" aria-hidden="true">▶</span>
+                    </button>` : ''}
                 <div class="vid-meta">
                     <span class="vid-cat">${v.categoryLabel}</span>
                     <span class="vid-status">${v.status}</span>
                 </div>
-                <h4 style="margin-top:0.5rem;">${v.title}</h4>
-                <p style="margin-top:0.35rem;">${v.summary}</p>
+                <h4 style="margin-top:0.42rem;">${v.title}</h4>
+                <p class="vid-summary">${v.summary}</p>
             </div>
-            <div style="display:flex;gap:0.6rem;flex-wrap:wrap;margin-top:0.4rem;">
+            <div style="display:flex;gap:0.6rem;flex-wrap:wrap;margin-top:0.35rem;">
                 ${v.youtubeId
-                    ? `<button type="button" class="btn btn-cyan" style="padding:0.5rem 1rem;font-size:0.84rem;flex:1;" onclick="openVideoModal('${v.youtubeId}')">▶️ شاهد هنا</button>`
-                    : `<a href="${v.youtubeUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-gold" style="padding:0.5rem 1rem;font-size:0.84rem;flex:1;">🔔 قريباً — اشترك للتنبيه</a>`
+                    ? `<button type="button" class="btn btn-cyan" style="padding:0.48rem 0.95rem;font-size:0.83rem;flex:1;" onclick="openVideoModal('${v.youtubeId}')">▶️ شاهد هنا</button>`
+                    : `<a href="${v.youtubeUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-gold" style="padding:0.48rem 0.95rem;font-size:0.83rem;flex:1;">🔔 قريباً — اشترك للتنبيه</a>`
                 }
-                <a href="${v.youtubeUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="padding:0.5rem 0.9rem;font-size:0.82rem;">يوتيوب ↗</a>
+                <a href="${v.youtubeUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="padding:0.48rem 0.85rem;font-size:0.81rem;">يوتيوب ↗</a>
             </div>
-        </article>
-    `).join('');
+        </article>`;
+    }).join('');
 }
 
 /* 3. Render Smart Prompts Lab (With Interactive Idea Builder on Stage 1) */

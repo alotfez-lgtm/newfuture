@@ -1,10 +1,10 @@
-const CACHE_NAME = 'nf-portfolio-v3';
+const CACHE_NAME = 'nf-portfolio-v4';
 const CORE_ASSETS = [
   '/newfuture/',
   '/newfuture/index.html',
-  '/newfuture/styles.css?v=3',
-  '/newfuture/data.js?v=3',
-  '/newfuture/app.js?v=3',
+  '/newfuture/styles.css?v=4',
+  '/newfuture/data.js?v=4',
+  '/newfuture/app.js?v=4',
   '/newfuture/manifest.json',
   '/newfuture/icon-192.png',
   '/newfuture/profile.jpg',
