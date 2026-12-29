@@ -808,6 +808,32 @@ section {
 }
 .copy-btn:hover { filter: brightness(1.1); }
 .copy-btn.copied { background: var(--success); color: #fff; }
+.prompt-card { scroll-margin-top: 110px; }
+.prompt-card.prompt-highlight {
+    border-color: var(--amber);
+    box-shadow: 0 0 0 2px rgba(255, 140, 0, 0.45), 0 0 28px rgba(0, 229, 255, 0.35);
+    animation: promptGlow 2.4s ease-out;
+}
+@keyframes promptGlow {
+    0% { box-shadow: 0 0 0 4px rgba(0, 229, 255, 0.65), 0 0 36px rgba(255, 140, 0, 0.5); }
+    100% { box-shadow: 0 0 0 2px rgba(255, 140, 0, 0.45), 0 0 28px rgba(0, 229, 255, 0.35); }
+}
+.prompt-actions { display: flex; flex-direction: column; gap: 0.45rem; }
+.copy-link-btn {
+    width: 100%;
+    background: rgba(12, 33, 68, 0.55);
+    color: var(--text-muted);
+    border: 1px solid rgba(0, 229, 255, 0.28);
+    font-family: 'Cairo', sans-serif;
+    font-weight: 700;
+    padding: 0.42rem 0.7rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: all 0.2s;
+}
+.copy-link-btn:hover { color: var(--cyan); border-color: var(--cyan); background: rgba(0, 229, 255, 0.08); }
+.copy-link-btn.copied { color: #34d399; border-color: #10B981; background: rgba(16, 185, 129, 0.12); }
 
 .conversion-strip {
     margin-top: 1.9rem;

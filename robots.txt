@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://alotfez-lgtm.github.io/newfuture/sitemap.xml

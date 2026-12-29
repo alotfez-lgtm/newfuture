@@ -118,7 +118,7 @@ function getPromptText(idx) {
 function renderPrompts() {
     const container = document.getElementById('prompts-container');
     container.innerHTML = DATA.prompts.map((p, idx) => `
-        <div class="prompt-card">
+        <div class="prompt-card" id="prompt-${idx + 1}">
             <div>
                 <span class="prompt-step">${p.step}</span>
                 <h4>${p.title}</h4>
@@ -128,35 +128,105 @@ function renderPrompts() {
                         <input type="text" id="idea-input" class="idea-input" placeholder="✍️ اكتب فكرتك هنا (مثلاً: أتمتة تقارير إكسل / فرز فواتير محل)..." oninput="updateDynamicPrompt()">
                     </div>` : ''
                 }
-                <div class="prompt-text" id="prompt-${idx}"></div>
+                <div class="prompt-text" id="prompt-text-${idx}"></div>
             </div>
-            <button type="button" class="copy-btn" onclick="copyPrompt(${idx}, this)">
-                ${p.isDynamic ? '📋 نسخ الأمر الأول جاهزاً بفكرتك' : `📋 نسخ ${p.step}`}
-            </button>
+            <div class="prompt-actions">
+                <button type="button" class="copy-btn" onclick="copyPrompt(${idx}, this)">
+                    ${p.isDynamic ? '📋 نسخ الأمر الأول جاهزاً بفكرتك' : `📋 نسخ ${p.step}`}
+                </button>
+                <button type="button" class="copy-link-btn" onclick="copyPromptLink(${idx}, this)" aria-label="نسخ رابط مباشر للأمر ${idx + 1}">
+                    🔗 نسخ رابط الأمر
+                </button>
+            </div>
         </div>
     `).join('');
 
     DATA.prompts.forEach((_, idx) => {
-        document.getElementById(`prompt-${idx}`).textContent = getPromptText(idx);
+        document.getElementById(`prompt-text-${idx}`).textContent = getPromptText(idx);
     });
 }
 
 function updateDynamicPrompt() {
-    const el = document.getElementById('prompt-0');
+    const el = document.getElementById('prompt-text-0');
     if (el) el.textContent = getPromptText(0);
 }
 
+function trackEvent(eventName, params) {
+    if (typeof window.gtag === 'function') {
+        window.gtag('event', eventName, params || {});
+    }
+}
+
+function copyTextSafe(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text);
+    }
+    return new Promise((resolve, reject) => {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+            document.execCommand('copy');
+            resolve();
+        } catch (err) {
+            reject(err);
+        } finally {
+            ta.remove();
+        }
+    });
+}
+
 function copyPrompt(idx, btn) {
+    const prompt = DATA.prompts[idx];
     const text = getPromptText(idx);
-    navigator.clipboard.writeText(text).then(() => {
+    copyTextSafe(text).then(() => {
         const prev = btn.textContent;
         btn.textContent = '✅ تم النسخ بنجاح!';
         btn.classList.add('copied');
-        showToast(`✅ تم نسخ (${DATA.prompts[idx].step}) — الصقه الآن في Gemini أو ChatGPT`);
+        showToast(`✅ تم نسخ (${prompt.step}) — الصقه الآن في Gemini أو ChatGPT`);
+        trackEvent('prompt_copy', {
+            prompt_title: prompt.title,
+            prompt_step: prompt.step,
+            prompt_id: `prompt-${idx + 1}`
+        });
         setTimeout(() => {
             btn.textContent = prev;
             btn.classList.remove('copied');
         }, 2200);
+    });
+}
+
+function copyPromptLink(idx, btn) {
+    const hash = `#prompt-${idx + 1}`;
+    const url = `${window.location.origin}${window.location.pathname}${hash}`;
+    copyTextSafe(url).then(() => {
+        const prev = btn.textContent;
+        btn.textContent = '✅ تم نسخ الرابط!';
+        btn.classList.add('copied');
+        showToast(`🔗 تم نسخ الرابط المباشر للأمر (${DATA.prompts[idx].step})`);
+        setTimeout(() => {
+            btn.textContent = prev;
+            btn.classList.remove('copied');
+        }, 2200);
+    });
+}
+
+function handlePromptDeepLink() {
+    const hash = window.location.hash;
+    if (!/^#prompt-\d+$/.test(hash)) return;
+    const target = document.getElementById(hash.slice(1));
+    if (!target) return;
+    const section = target.closest('.reveal');
+    if (section) section.classList.add('visible');
+    document.querySelectorAll('.prompt-card.prompt-highlight').forEach(el => el.classList.remove('prompt-highlight'));
+    requestAnimationFrame(() => {
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        target.classList.add('prompt-highlight');
+        setTimeout(() => target.classList.remove('prompt-highlight'), 4500);
     });
 }
 
@@ -305,6 +375,11 @@ document.getElementById('request-form').addEventListener('submit', (e) => {
     msg += `🔹 نطاق التنفيذ: ${mode}\n`;
     if (details) msg += `🔹 التفاصيل: ${details}`;
 
+    trackEvent('whatsapp_lead_click', {
+        lead_source: 'request_wizard',
+        service_type: type,
+        execution_mode: mode
+    });
     window.open(`https://wa.me/${DATA.whatsappNumber}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
     closeRequestModal();
 });
@@ -526,6 +601,41 @@ function showToast(msg) {
     setTimeout(() => t.classList.remove('show'), 2800);
 }
 
+/* 11. Lightweight GA4 Outbound & Lead Conversion Tracking */
+(function initAnalyticsEvents() {
+    document.addEventListener('click', (e) => {
+        const link = e.target.closest('a[href]');
+        if (!link) return;
+        const href = link.getAttribute('href') || '';
+        const lower = href.toLowerCase();
+
+        if (lower.includes('wa.me/967773725655')) {
+            trackEvent('whatsapp_lead_click', {
+                lead_source: link.id || link.closest('section')?.id || 'site_link',
+                link_url: href
+            });
+            return;
+        }
+
+        let platform = '';
+        if (lower.includes('youtube.com') || lower.includes('youtu.be')) platform = 'youtube';
+        else if (lower.includes('t.me/') || lower.includes('telegram.me')) platform = 'telegram';
+        else if (lower.includes('facebook.com')) platform = 'facebook';
+        else if (lower.includes('instagram.com')) platform = 'instagram';
+        else if (lower.includes('tiktok.com')) platform = 'tiktok';
+        else if (lower.includes('whatsapp.com/channel')) platform = 'whatsapp_channel';
+
+        if (platform) {
+            trackEvent('social_outbound_click', {
+                platform: platform,
+                link_url: href
+            });
+        }
+    });
+})();
+
+window.addEventListener('hashchange', handlePromptDeepLink);
+
 /* Init All */
 renderSystems();
 renderVideos('all');
@@ -534,3 +644,4 @@ renderProjects('all');
 renderTimeline();
 updateROI();
 bindSpotlights();
+handlePromptDeepLink();
