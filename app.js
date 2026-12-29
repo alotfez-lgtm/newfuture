@@ -230,25 +230,40 @@ function handlePromptDeepLink() {
     });
 }
 
-/* 4. Render Filterable Projects Gallery (Real Photos + Auto CAD Blueprints) */
+/* 4. Render Filterable Projects Gallery (Real Photos + Auto CAD Blueprints, Zero 404s) */
 let currentFilteredProjects = DATA.projects;
+let projectsExpanded = false;
+const INITIAL_PROJECTS_COUNT = 6;
 
 function renderProjects(filter) {
     currentFilteredProjects = filter === 'all'
         ? DATA.projects
         : DATA.projects.filter(p => p.categories.includes(filter));
 
+    const allTab = document.getElementById('projects-all-tab');
+    if (allTab) allTab.textContent = `الكل (${DATA.projects.length})`;
+
+    const showToggle = filter === 'all' && currentFilteredProjects.length > INITIAL_PROJECTS_COUNT;
+    const toggleWrap = document.getElementById('toggle-projects-wrap');
+    const toggleBtn = document.getElementById('toggle-projects-btn');
+    if (toggleWrap) toggleWrap.style.display = showToggle ? '' : 'none';
+
     const container = document.getElementById('projects-container');
-    container.innerHTML = currentFilteredProjects.map((p, idx) => `
-        <article class="spotlight-card">
+    container.classList.toggle('expanded', filter !== 'all' || projectsExpanded);
+    container.innerHTML = currentFilteredProjects.map((p, idx) => {
+        const isExtra = showToggle && idx >= INITIAL_PROJECTS_COUNT;
+        if (p.image) loadedImages[p.id] = true;
+        else loadedImages[p.id] = false;
+        return `
+        <article class="spotlight-card ${isExtra ? 'project-extra' : ''}">
             <button type="button" class="media-trigger" onclick="openLightbox('projects', ${idx})" aria-label="عرض تفاصيل ${p.title}">
                 <div class="blueprint-stage">
                     ${getBlueprintSVG(p.blueprint)}
                     ${p.privacyNote ? `<span class="blueprint-note">${p.privacyNote}</span>` : ''}
                 </div>
-                <img src="${p.image}" alt="${p.title}" width="640" height="360" loading="lazy" decoding="async"
+                ${p.image ? `<img src="${p.image}" alt="${p.title}" width="640" height="360" loading="lazy" decoding="async"
                      onload="loadedImages['${p.id}']=true"
-                     onerror="loadedImages['${p.id}']=false; this.remove();">
+                     onerror="loadedImages['${p.id}']=false; this.remove();">` : ''}
                 <span class="zoom-hint">🔍 استعراض</span>
             </button>
             <div class="project-info">
@@ -257,10 +272,28 @@ function renderProjects(filter) {
                 <div class="project-submeta">${p.role} • ${p.org} (${p.period})</div>
                 <p>${p.description}</p>
             </div>
-        </article>
-    `).join('');
+        </article>`;
+    }).join('');
+
+    if (toggleBtn && showToggle) {
+        const hiddenCount = currentFilteredProjects.length - INITIAL_PROJECTS_COUNT;
+        toggleBtn.textContent = projectsExpanded
+            ? 'إخفاء المشاريع الأقدم ⬆'
+            : `عرض كامل المشاريع (${hiddenCount} مشاريع إضافية) ⬇`;
+    }
 
     bindSpotlights();
+}
+
+function toggleProjects() {
+    projectsExpanded = !projectsExpanded;
+    const container = document.getElementById('projects-container');
+    const toggleBtn = document.getElementById('toggle-projects-btn');
+    container.classList.toggle('expanded', projectsExpanded);
+    const hiddenCount = Math.max(0, currentFilteredProjects.length - INITIAL_PROJECTS_COUNT);
+    toggleBtn.textContent = projectsExpanded
+        ? 'إخفاء المشاريع الأقدم ⬆'
+        : `عرض كامل المشاريع (${hiddenCount} مشاريع إضافية) ⬇`;
 }
 
 /* 5. Render Career Timeline */
@@ -308,7 +341,7 @@ function renderLightboxSlide() {
     const item = activeLightboxItems[activeLightboxIndex];
     const mediaBox = document.getElementById('lb-media');
 
-    if (loadedImages[item.id] === false) {
+    if (!item.image || loadedImages[item.id] === false) {
         mediaBox.innerHTML = `
             <div class="blueprint-stage">
                 ${getBlueprintSVG(item.blueprint)}
