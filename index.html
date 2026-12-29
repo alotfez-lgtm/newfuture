@@ -105,7 +105,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=2">
+    <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
     <a href="#main-content" class="skip-link">تخطَّ إلى المحتوى</a>
@@ -284,6 +284,17 @@
                 <p>كل نظام هنا نموذج واقعي يعمل بكفاءة على أرض الواقع. اضغط على أي صورة لتكبيرها، أو اطلب تفصيل نسخة مطابقة تماماً لقوالب شركتك أو محلك.</p>
             </div>
             <div class="systems-grid" id="systems-container"></div>
+
+            <div class="pricing-trust-strip">
+                <div>
+                    <h3>💡 كيف نُقدّر التكلفة؟</h3>
+                    <p>تُحدد التكلفة بشفافية حسب حجم المشروع والمتطلبات — أرسل فكرتك واحصل على تسعير وخطة تنفيذ خلال 24 ساعة.</p>
+                </div>
+                <div class="pricing-trust-actions">
+                    <button type="button" class="btn btn-gold" onclick="openRequestModal('أتمتة أعمال وبناء نظام مخصص')">💬 اطلب تسعيراً وخطة تنفيذ</button>
+                    <button type="button" class="btn btn-outline" onclick="openPrivacyModal()">🔒 خصوصية وأمان بياناتك</button>
+                </div>
+            </div>
         </section>
 
         <!-- Section 3: Interactive ROI Calculator -->
@@ -594,10 +605,12 @@
         <div style="display:flex;justify-content:center;gap:0.85rem;flex-wrap:wrap;">
             <button type="button" class="btn btn-gold" onclick="openRequestModal()">💬 اطلب خدمة أو نظاماً</button>
             <a href="https://t.me/NewFutureEng" target="_blank" rel="noopener noreferrer" class="btn btn-cyan">📢 قناة التليجرام</a>
+            <button type="button" class="btn btn-outline install-app-btn" id="install-app-btn">📲 ثبّت الموقع كتطبيق</button>
             <a href="mailto:A.LOTFE.Z@gmail.com" class="btn btn-outline">✉️ A.LOTFE.Z@gmail.com</a>
         </div>
         <div class="copyright">
             © 2026 جميع الحقوق محفوظة للمهندس لطفي علي سالم مؤمن — نيو فيوتشر | حضرموت - تريم
+            • <button type="button" style="background:none;border:none;color:var(--cyan);font-family:inherit;font-size:inherit;cursor:pointer;text-decoration:underline;" onclick="openPrivacyModal()">خصوصية وأمان بيانات العملاء</button>
         </div>
     </footer>
 
@@ -625,6 +638,54 @@
         </div>
     </div>
 
+    <!-- Case Study Modal -->
+    <div class="modal-backdrop" id="case-study-modal" role="dialog" aria-modal="true" aria-label="دراسة حالة النظام">
+        <div class="wizard-card" onclick="event.stopPropagation()">
+            <button type="button" class="modal-close wizard-close" onclick="closeCaseStudy()" aria-label="إغلاق">✕</button>
+            <div class="wizard-head">
+                <span class="section-kicker" id="cs-badge" style="margin-bottom:0.4rem;"></span>
+                <h3 id="cs-title"></h3>
+                <p id="cs-subtitle"></p>
+            </div>
+            <div class="cs-grid">
+                <div class="cs-block cs-problem">
+                    <strong>⚠️ المشكلة</strong>
+                    <p id="cs-problem"></p>
+                </div>
+                <div class="cs-block">
+                    <strong>⚡ الحل الذي بنيناه</strong>
+                    <p id="cs-solution"></p>
+                </div>
+                <div class="cs-block cs-result">
+                    <strong>✅ النتيجة والأثر</strong>
+                    <p id="cs-result"></p>
+                </div>
+            </div>
+            <div class="wizard-note">
+                💡 <strong>تُحدد التكلفة بشفافية</strong> حسب حجم المشروع والمتطلبات — أرسل فكرتك واحصل على تسعير وخطة تنفيذ خلال 24 ساعة.
+            </div>
+            <button type="button" class="btn btn-gold" id="cs-cta-btn" style="width:100%;">💬 اطلب نظاماً مماثلاً لقوالب شركتك</button>
+        </div>
+    </div>
+
+    <!-- Privacy & Data Security Modal -->
+    <div class="modal-backdrop" id="privacy-modal" role="dialog" aria-modal="true" aria-label="خصوصية وأمان بيانات الشركات">
+        <div class="wizard-card" onclick="event.stopPropagation()">
+            <button type="button" class="modal-close wizard-close" onclick="closePrivacyModal()" aria-label="إغلاق">✕</button>
+            <div class="wizard-head">
+                <span class="section-kicker" style="margin-bottom:0.4rem;">🔒 التزام رسمي بالسرية والخصوصية</span>
+                <h3>بيانات شركتك ومشاريعك في أمان تام</h3>
+                <p>نراعي حساسية المخططات الهندسية وجداول المقاولات في كل نظام أو خدمة ننفّذها.</p>
+            </div>
+            <ul class="privacy-list">
+                <li><strong>1. تشغيل محلي 100% بدون إنترنت:</strong> تُبنى الأنظمة لتعمل على جهازك فقط (ويندوز)، دون رفع ملفات إكسل أو تقارير شركتك لأي سيرفر خارجي.</li>
+                <li><strong>2. سرية المشاريع والمخططات الخاصة:</strong> لا ننشر صوراً أو مواقع أو أسماء عملاء خاصين بدون إذن صريح (كما تلاحظ في المشاريع المحمية داخل المعرض).</li>
+                <li><strong>3. حماية الحقوق والتسليم الواضح:</strong> تستلم ملفاً تنفيذياً (.exe) جاهزاً ومختبَراً باسمك وشعار شركتك مع دعم للتعديلات الأولية.</li>
+            </ul>
+            <button type="button" class="btn btn-cyan" style="width:100%;" onclick="closePrivacyModal()">فهمت — إغلاق</button>
+        </div>
+    </div>
+
     <!-- Smart Quick WhatsApp Request Wizard Modal -->
     <div class="modal-backdrop" id="request-modal" role="dialog" aria-modal="true" aria-label="نموذج طلب خدمة سريع">
         <div class="wizard-card" onclick="event.stopPropagation()">
@@ -636,7 +697,7 @@
             </div>
             <form id="request-form" class="wizard-form">
                 <div class="form-group">
-                    <label for="req-type">1. نوع الخدمة المطلوبة</label>
+                    <label for="req-type">1. نوع العمل أو الخدمة المطلوبة</label>
                     <select id="req-type">
                         <option value="أتمتة أعمال وبناء نظام مخصص">⚡ أتمتة أعمال وبناء نظام مخصص</option>
                         <option value="الإشراف الهندسي وإدارة المشاريع">🏗️ الإشراف الهندسي وإدارة المشاريع</option>
@@ -654,8 +715,19 @@
                     </select>
                 </div>
                 <div class="form-group">
-                    <label for="req-details">3. وصف مختصر لفكرتك أو مشروعك (اختياري)</label>
+                    <label for="req-templates">3. هل لديك قوالب إكسل أو ملفات عمل حالية؟</label>
+                    <select id="req-templates">
+                        <option value="نعم — لدي قوالب جاهزة للتفصيل عليها">✅ نعم — لدي قوالب جاهزة للتفصيل عليها</option>
+                        <option value="لا — أحتاج بناءها من الصفر">🆕 لا — أحتاج بناءها من الصفر</option>
+                        <option value="خدمة هندسية (مخططات / موقع / استشارة)">📐 خدمة هندسية (مخططات / موقع / استشارة)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="req-details">4. وصف مختصر لفكرتك أو مشروعك (اختياري)</label>
                     <textarea id="req-details" rows="3" placeholder="مثال: لدي قوالب تقارير يومية بالإكسل أريد أتمتتها / أو أحتاج حساب كميات طريق بطول..."></textarea>
+                </div>
+                <div class="wizard-note">
+                    💡 <strong>تُحدد التكلفة بشفافية</strong> حسب حجم المشروع والمتطلبات — أرسل فكرتك واحصل على تسعير وخطة تنفيذ خلال 24 ساعة.
                 </div>
                 <button type="submit" class="btn btn-gold" style="width:100%;">💬 إرسال الطلب المنظّم عبر واتساب</button>
             </form>
@@ -670,7 +742,7 @@
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <script src="data.js?v=2"></script>
-    <script src="app.js?v=2"></script>
+    <script src="data.js?v=3"></script>
+    <script src="app.js?v=3"></script>
 </body>
 </html>

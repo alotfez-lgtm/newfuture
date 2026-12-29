@@ -1030,22 +1030,25 @@ section {
 .video-modal-frame { width: min(920px, 95vw); aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; border: 2px solid var(--cyan); background: #000; }
 .video-modal-frame iframe { width: 100%; height: 100%; border: 0; }
 
-/* Quick Request Wizard */
+/* Quick Request Wizard, Case Study & Privacy Modals */
 .wizard-card {
     position: relative;
-    width: min(520px, 94vw);
+    width: min(540px, 94vw);
+    max-height: calc(100vh - 2rem);
+    max-height: calc(100dvh - 2rem);
+    overflow-y: auto;
     background: linear-gradient(155deg, #0b1f42, #040b1a);
     border: 1px solid var(--gold);
     border-radius: 20px;
-    padding: 2rem;
+    padding: 1.65rem 1.75rem;
     box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
 }
-.wizard-close { top: 14px; left: 14px; width: 38px; height: 38px; font-size: 1.1rem; }
-.wizard-head { margin-bottom: 1.35rem; }
-.wizard-head h3 { font-size: 1.35rem; font-weight: 900; color: #fff; margin-bottom: 0.25rem; }
-.wizard-head p { font-size: 0.88rem; color: var(--text-muted); }
+.wizard-close { top: 12px; left: 12px; width: 38px; height: 38px; font-size: 1.1rem; }
+.wizard-head { margin-bottom: 1rem; padding-left: 2.2rem; }
+.wizard-head h3 { font-size: 1.3rem; font-weight: 900; color: #fff; margin-bottom: 0.25rem; }
+.wizard-head p { font-size: 0.86rem; color: var(--text-muted); }
 
-.form-group { margin-bottom: 1rem; }
+.form-group { margin-bottom: 0.82rem; }
 .form-group label { display: block; font-size: 0.88rem; font-weight: 800; color: var(--gold); margin-bottom: 0.4rem; }
 .form-group select, .form-group textarea {
     width: 100%;
@@ -1105,6 +1108,78 @@ section {
 footer { background: #020712; border-top: 1px solid var(--border-gold); padding: 3rem 5% 2rem; text-align: center; margin-top: 2rem; }
 .footer-slogan { color: var(--cyan); font-weight: 800; font-size: 1.15rem; margin: 0.35rem 0 1.35rem; }
 .copyright { color: #64748B; font-size: 0.84rem; border-top: 1px solid rgba(255, 255, 255, 0.06); padding-top: 1.2rem; margin-top: 1.4rem; }
+
+.sys-secondary-btn {
+    width: 100%;
+    margin-top: 0.5rem;
+    background: rgba(12, 33, 68, 0.55);
+    color: var(--cyan);
+    border: 1px solid var(--border-cyan);
+    padding: 0.52rem 0.9rem;
+    border-radius: 10px;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 700;
+    font-size: 0.84rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.sys-secondary-btn:hover { background: rgba(0, 229, 255, 0.12); border-color: var(--cyan); }
+
+.pricing-trust-strip {
+    margin-top: 1.65rem;
+    background: linear-gradient(145deg, rgba(12, 33, 68, 0.78), rgba(6, 18, 40, 0.92));
+    border: 1px solid var(--border-gold);
+    border-radius: 16px;
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.2rem;
+    flex-wrap: wrap;
+}
+.pricing-trust-strip h3 { font-size: 1.08rem; color: #fff; font-weight: 900; margin-bottom: 0.2rem; }
+.pricing-trust-strip p { font-size: 0.9rem; color: var(--text-muted); max-width: 650px; }
+.pricing-trust-actions { display: flex; gap: 0.65rem; flex-wrap: wrap; align-items: center; }
+
+.wizard-note {
+    background: rgba(229, 184, 66, 0.1);
+    border: 1px solid rgba(229, 184, 66, 0.32);
+    color: var(--text-muted);
+    font-size: 0.81rem;
+    line-height: 1.6;
+    padding: 0.62rem 0.85rem;
+    border-radius: 10px;
+    margin-bottom: 0.9rem;
+}
+.wizard-note strong { color: var(--gold); }
+
+.cs-grid { display: grid; gap: 0.75rem; margin: 0.9rem 0 1.2rem; }
+.cs-block {
+    background: #030a18;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-right: 3px solid var(--cyan);
+    border-radius: 10px;
+    padding: 0.8rem 1rem;
+}
+.cs-block.cs-problem { border-right-color: var(--amber); }
+.cs-block.cs-result { border-right-color: var(--success); }
+.cs-block strong { display: block; font-size: 0.86rem; color: var(--gold); margin-bottom: 0.2rem; }
+.cs-block p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.65; }
+
+.privacy-list { list-style: none; display: grid; gap: 0.7rem; margin: 0.9rem 0 1.25rem; }
+.privacy-list li {
+    background: #030a18;
+    border: 1px solid var(--border-cyan);
+    border-radius: 10px;
+    padding: 0.72rem 0.95rem;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+.privacy-list li strong { color: #fff; }
+
+.install-app-btn { display: none; }
+.install-app-btn.available { display: inline-flex; }
 
 .project-extra { display: none; }
 .portfolio-grid.expanded .project-extra { display: block; }
