@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أداة مُجهّز إحداثيات التوتال ستيشن CSV + محوّل UTM مجاناً — نيو فيوتشر</title>
+    <meta name="description" content="أداة هندسية مجانية تعمل 100% في المتصفح بدون رفع ملفات: حوّل جداول Excel/Text إلى CSV للتوتال ستيشن أو سكريبت AutoCAD (.scr) مع معاينة النقاط، ومحوّل سريع بين UTM وLat/Long.">
+    <meta name="keywords" content="توتال ستيشن, تحويل إحداثيات إلى CSV, PENZD, PNEZD, تحويل UTM إلى Lat Long, AutoCAD SCR, مهندس مساحة, نيو فيوتشر">
+    <meta name="author" content="م. لطفي علي سالم مؤمن">
+    <meta name="theme-color" content="#0A192F">
+    <link rel="canonical" href="https://alotfez-lgtm.github.io/newfuture/tools/survey-csv.html">
+    <link rel="icon" type="image/png" href="../icon-192.png">
+    <link rel="apple-touch-icon" href="../icon-192.png">
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ar_AR">
+    <meta property="og:site_name" content="نيو فيوتشر | New Future">
+    <meta property="og:url" content="https://alotfez-lgtm.github.io/newfuture/tools/survey-csv.html">
+    <meta property="og:title" content="أداة مجانية: مُجهّز إحداثيات التوتال ستيشن + محوّل UTM — نيو فيوتشر">
+    <meta property="og:description" content="حوّل نقاط Excel/Text إلى CSV للتوتال ستيشن أو سكريبت AutoCAD (.scr) مع معاينة النقاط ومحوّل UTM ↔ Lat/Long مباشرة داخل المتصفح.">
+    <meta property="og:image" content="https://alotfez-lgtm.github.io/newfuture/og-cover.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="مُجهّز إحداثيات التوتال ستيشن + محوّل UTM — نيو فيوتشر">
+    <meta name="twitter:image" content="https://alotfez-lgtm.github.io/newfuture/og-cover.jpg">
+
+    <!-- Google Analytics 4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-E47KC0LEYM"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-E47KC0LEYM');
+    </script>
+
+    <!-- Microsoft Clarity -->
+    <script type="text/javascript">
+      (function(c,l,a,r,i,t,y){
+          c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+          t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+          y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+      })(window, document, "clarity", "script", "100de0d8muk");
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #040B1A;
+            --card: #0C2144;
+            --cyan: #00E5FF;
+            --gold: #E5B842;
+            --amber: #FF8C00;
+            --success: #10B981;
+            --danger: #f87171;
+            --text: #F8FAFC;
+            --muted: #CBD5E1;
+            --dim: #94A3B8;
+            --border-cyan: rgba(0, 229, 255, 0.28);
+            --border-gold: rgba(229, 184, 66, 0.3);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text);
+            line-height: 1.7;
+            background-image:
+                radial-gradient(circle at 12% 10%, rgba(0, 229, 255, 0.1), transparent 40%),
+                radial-gradient(circle at 88% 70%, rgba(255, 140, 0, 0.08), transparent 42%),
+                linear-gradient(rgba(255,255,255,0.022) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.022) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 42px 42px, 42px 42px;
+        }
+        header {
+            position: sticky; top: 0; z-index: 100;
+            background: rgba(4, 11, 26, 0.92);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border-gold);
+            padding: 0.7rem 5%;
+            display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+        }
+        .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; font-weight: 900; }
+        .brand img { width: 38px; height: 38px; border-radius: 10px; background: #fff; padding: 3px; border: 2px solid var(--cyan); }
+        .nav-links { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+        .nav-links a {
+            text-decoration: none; color: var(--muted); font-weight: 700; font-size: 0.86rem;
+            padding: 0.35rem 0.8rem; border-radius: 9px; border: 1px solid rgba(255,255,255,0.1);
+        }
+        .nav-links a:hover { color: var(--cyan); border-color: var(--cyan); }
+        main { max-width: 1120px; margin: 0 auto; padding: 2.2rem 5% 3.5rem; }
+        .hero { text-align: center; margin-bottom: 1.8rem; }
+        .kicker {
+            display: inline-block; font-size: 0.78rem; font-weight: 800; color: var(--cyan);
+            background: rgba(0, 229, 255, 0.1); border: 1px solid var(--border-cyan);
+            padding: 0.22rem 0.9rem; border-radius: 50px; margin-bottom: 0.65rem;
+        }
+        h1 { font-size: clamp(1.6rem, 3.2vw, 2.25rem); font-weight: 900; margin-bottom: 0.5rem; }
+        h1 span { color: var(--gold); }
+        .lead { color: var(--muted); font-size: 0.96rem; max-width: 720px; margin: 0 auto; }
+        .tabs { display: flex; justify-content: center; gap: 0.65rem; flex-wrap: wrap; margin: 1.5rem 0; }
+        .tab-btn {
+            background: rgba(12, 33, 68, 0.7); color: var(--muted); border: 1px solid rgba(255,255,255,0.14);
+            padding: 0.6rem 1.25rem; border-radius: 50px; font-family: inherit; font-weight: 800; font-size: 0.9rem;
+            cursor: pointer; transition: all 0.2s;
+        }
+        .tab-btn.active, .tab-btn:hover { background: var(--cyan); color: var(--bg-dark); border-color: var(--cyan); }
+        .panel { display: none; }
+        .panel.active { display: block; }
+        .card {
+            background: linear-gradient(155deg, rgba(12, 33, 68, 0.88), rgba(6, 18, 40, 0.95));
+            border: 1px solid var(--border-cyan); border-radius: 18px; padding: 1.4rem; margin-bottom: 1.3rem;
+        }
+        .grid-2 { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 1.25rem; align-items: start; }
+        label { display: block; font-size: 0.86rem; font-weight: 800; color: var(--gold); margin-bottom: 0.35rem; }
+        textarea, select, input[type="number"], input[type="text"] {
+            width: 100%; background: #030a18; border: 1px solid var(--border-cyan);
+            border-radius: 10px; padding: 0.65rem 0.85rem; color: #fff; font-family: monospace, 'Cairo', sans-serif;
+            font-size: 0.88rem; outline: none;
+        }
+        textarea { min-height: 220px; resize: vertical; direction: ltr; text-align: left; line-height: 1.55; }
+        textarea:focus, select:focus, input:focus { border-color: var(--cyan); }
+        .controls-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.75rem; margin-bottom: 0.9rem; }
+        .btn-row { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 0.85rem; }
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+            padding: 0.58rem 1.05rem; border-radius: 10px; font-family: inherit; font-weight: 800;
+            font-size: 0.85rem; border: none; cursor: pointer; text-decoration: none; transition: transform 0.2s;
+        }
+        .btn:hover { transform: translateY(-2px); }
+        .btn-cyan { background: linear-gradient(135deg, var(--cyan), #00a8e8); color: var(--bg-dark); }
+        .btn-gold { background: linear-gradient(135deg, var(--gold), var(--amber)); color: var(--bg-dark); }
+        .btn-outline { background: rgba(12, 33, 68, 0.55); color: var(--text); border: 1px solid var(--border-cyan); }
+        .stats-mini { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 0.6rem; margin-bottom: 0.85rem; }
+        .stat-pill {
+            background: #030a18; border: 1px solid rgba(255,255,255,0.08); border-radius: 10px;
+            padding: 0.55rem; text-align: center;
+        }
+        .stat-pill strong { display: block; color: var(--cyan); font-size: 1.05rem; font-weight: 900; }
+        .stat-pill small { font-size: 0.74rem; color: var(--dim); }
+        .plot-wrap {
+            background: #020814; border: 1px solid var(--border-gold); border-radius: 12px;
+            padding: 0.5rem; margin-bottom: 0.8rem;
+        }
+        #plot-svg { width: 100%; height: 260px; display: block; }
+        .warn-box {
+            display: none; margin-top: 0.7rem; padding: 0.65rem 0.9rem; border-radius: 10px;
+            background: rgba(255, 140, 0, 0.14); border: 1px solid var(--amber);
+            color: #fde68a; font-size: 0.83rem; font-weight: 700;
+        }
+        .warn-box.show { display: block; }
+        .utm-result {
+            margin-top: 1rem; background: #030a18; border: 1px solid var(--border-gold);
+            border-radius: 12px; padding: 1rem; font-size: 0.92rem;
+        }
+        .utm-result code { color: var(--cyan); font-weight: 700; direction: ltr; display: inline-block; }
+        .cta-card {
+            text-align: center; border-color: var(--border-gold);
+            background: linear-gradient(135deg, rgba(229, 184, 66, 0.13), rgba(0, 229, 255, 0.08));
+        }
+        .cta-card p { color: var(--muted); max-width: 660px; margin: 0.4rem auto 1rem; font-size: 0.92rem; }
+        footer { text-align: center; color: var(--dim); font-size: 0.82rem; padding: 1.4rem 5% 2.3rem; border-top: 1px solid rgba(255,255,255,0.06); }
+        footer a { color: var(--cyan); text-decoration: none; }
+        .toast {
+            position: fixed; bottom: 22px; right: 22px; background: var(--success); color: #fff;
+            padding: 0.62rem 1.15rem; border-radius: 10px; font-weight: 800; font-size: 0.85rem;
+            opacity: 0; transform: translateY(14px); transition: all 0.25s; pointer-events: none;
+        }
+        .toast.show { opacity: 1; transform: translateY(0); }
+        @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="/newfuture/" class="brand">
+            <img src="../icon-192.png" alt="شعار نيو فيوتشر" width="38" height="38">
+            <span>نيو فيوتشر | أدوات المساحة المجانية</span>
+        </a>
+        <nav class="nav-links" aria-label="روابط سريعة">
+            <a href="/newfuture/">🏠 الرئيسية</a>
+            <a href="/newfuture/autocad-ai.html">🤖 دليل الأوتوكاد AI</a>
+            <a href="/newfuture/#prompts">🧪 مختبر الأوامر</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <span class="kicker">🔒 تعمل 100% محلياً داخل متصفحك • بدون رفع ملفات</span>
+            <h1>مُجهّز إحداثيات <span>التوتال ستيشن</span> ومحوّل UTM</h1>
+            <p class="lead">الصق نقاطك من Excel أو أي ملف نصي لتنظيفها وتحويلها فوراً إلى CSV جاهز للجهاز أو سكريبت AutoCAD (<code>.scr</code>) مع معاينة بيانية، أو حوّل بين <code>UTM</code> و<code>Lat/Long</code> بدقة WGS84.</p>
+        </section>
+
+        <div class="tabs" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="csv" role="tab" aria-selected="true">🎯 مُجهّز CSV وسكريبت AutoCAD</button>
+            <button type="button" class="tab-btn" data-tab="utm" role="tab" aria-selected="false">🌍 محوّل UTM ↔ Lat/Long</button>
+        </div>
+
+        <!-- Tab 1: Survey CSV + AutoCAD SCR -->
+        <section class="panel active" id="panel-csv">
+            <div class="card">
+                <div class="controls-row">
+                    <div>
+                        <label for="in-order">ترتيب الأعمدة في بياناتك</label>
+                        <select id="in-order">
+                            <option value="PENZD">P, E, N, Z, D (رقم، شرق، شمال، منسوب، وصف)</option>
+                            <option value="PNEZD">P, N, E, Z, D (رقم، شمال، شرق، منسوب، وصف)</option>
+                            <option value="ENZ">E, N, Z (شرق، شمال، منسوب بدون رقم)</option>
+                            <option value="NEZ">N, E, Z (شمال، شرق، منسوب بدون رقم)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="out-order">صيغة التصدير المطلوبة</label>
+                        <select id="out-order">
+                            <option value="PENZD">CSV — P,E,N,Z,D (Leica / Sokkia / Civil 3D)</option>
+                            <option value="PNEZD">CSV — P,N,E,Z,D</option>
+                            <option value="PENZ">CSV — P,E,N,Z (بدون وصف)</option>
+                            <option value="PNEZ">CSV — P,N,E,Z (بدون وصف)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="scr-height">ارتفاع نص رقم النقطة في AutoCAD</label>
+                        <input type="number" id="scr-height" value="1.5" step="0.1" min="0.1">
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div>
+                        <label for="raw-input">الصق بياناتك هنا (من Excel / Notepad — مسافات أو Tab أو فواصل)</label>
+                        <textarea id="raw-input" placeholder="مثال:&#10;1 285410.25 1775120.40 645.12 BM&#10;2 285432.80 1775145.10 645.88 RD"></textarea>
+                        <div class="btn-row">
+                            <button type="button" class="btn btn-cyan" onclick="loadSample()">🧪 بيانات تجريبية</button>
+                            <button type="button" class="btn btn-outline" onclick="parseSurvey()">🔄 تحديث المعاينة</button>
+                            <button type="button" class="btn btn-outline" onclick="document.getElementById('raw-input').value=''; parseSurvey();">🗑️ مسح</button>
+                        </div>
+                        <div class="warn-box" id="warn-box"></div>
+                    </div>
+
+                    <div>
+                        <div class="stats-mini">
+                            <div class="stat-pill"><strong id="st-count">0</strong><small>نقطة صالحة</small></div>
+                            <div class="stat-pill"><strong id="st-minz">—</strong><small>أقل منسوب Z</small></div>
+                            <div class="stat-pill"><strong id="st-maxz">—</strong><small>أعلى منسوب Z</small></div>
+                        </div>
+                        <div class="plot-wrap">
+                            <svg id="plot-svg" viewBox="0 0 420 260" aria-label="معاينة توزيع النقاط المساحية">
+                                <text x="210" y="135" fill="#64748B" text-anchor="middle" font-size="13" font-family="Cairo">الصق نقاطك أو اضغط «بيانات تجريبية» للمعاينة</text>
+                            </svg>
+                        </div>
+                        <div class="btn-row">
+                            <button type="button" class="btn btn-gold" onclick="downloadCSV()">⬇️ تحميل CSV للجهاز</button>
+                            <button type="button" class="btn btn-cyan" onclick="downloadSCR()">📐 تحميل سكريبت AutoCAD (.scr)</button>
+                            <button type="button" class="btn btn-outline" onclick="copyOutputCSV()">📋 نسخ CSV</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab 2: UTM <-> Lat/Long WGS84 -->
+        <section class="panel" id="panel-utm">
+            <div class="card">
+                <div class="controls-row">
+                    <div>
+                        <label for="conv-mode">اتجاه التحويل</label>
+                        <select id="conv-mode" onchange="toggleConvMode()">
+                            <option value="utm2ll">UTM → Lat / Long (درجات عشرية)</option>
+                            <option value="ll2utm">Lat / Long → UTM (WGS84)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="utm-zone">منطقة UTM (اليمن والخليج غالباً 37–40)</label>
+                        <select id="utm-zone">
+                            <option value="37">Zone 37 (غرب السعودية / مصر / الأردن)</option>
+                            <option value="38">Zone 38 (وسط السعودية / صنعاء / عدن)</option>
+                            <option value="39" selected>Zone 39 (حضرموت / الشرقية / قطر / البحرين / الكويت)</option>
+                            <option value="40">Zone 40 (الإمارات / عُمان / المهرة)</option>
+                            <option value="36">Zone 36 (القاهرة / غرب مصر)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="utm-hemi">نصف الكرة</label>
+                        <select id="utm-hemi">
+                            <option value="N" selected>شمال (N)</option>
+                            <option value="S">جنوب (S)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="inputs-utm2ll" class="controls-row">
+                    <div>
+                        <label for="in-easting">Easting (X)</label>
+                        <input type="number" id="in-easting" step="0.001" placeholder="مثال: 285410.25" value="285410.25">
+                    </div>
+                    <div>
+                        <label for="in-northing">Northing (Y)</label>
+                        <input type="number" id="in-northing" step="0.001" placeholder="مثال: 1775120.40" value="1775120.40">
+                    </div>
+                </div>
+
+                <div id="inputs-ll2utm" class="controls-row" style="display:none;">
+                    <div>
+                        <label for="in-lat">Latitude (خط العرض)</label>
+                        <input type="number" id="in-lat" step="0.000001" placeholder="مثال: 16.0510" value="16.0510">
+                    </div>
+                    <div>
+                        <label for="in-lon">Longitude (خط الطول)</label>
+                        <input type="number" id="in-lon" step="0.000001" placeholder="مثال: 49.0000" value="49.0000">
+                    </div>
+                </div>
+
+                <div class="btn-row">
+                    <button type="button" class="btn btn-gold" onclick="convertCoords()">⚡ احسب التحويل الآن</button>
+                    <button type="button" class="btn btn-outline" onclick="copyUtmResult()">📋 نسخ النتيجة</button>
+                    <a id="gmaps-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-cyan" style="display:none;">📍 فتح الموقع في خرائط جوجل ↗</a>
+                </div>
+
+                <div class="utm-result" id="utm-result">اضغط «احسب التحويل الآن» لعرض النتيجة بدقة WGS84.</div>
+            </div>
+        </section>
+
+        <section class="card cta-card">
+            <h3>تحتاج نظاماً مكتبياً مخصصاً لقوالب شركتك ومشاريعك؟</h3>
+            <p>تُحدد التكلفة بشفافية حسب حجم المشروع والمتطلبات — أرسل فكرتك واحصل على تسعير وخطة تنفيذ خلال 24 ساعة.</p>
+            <div class="btn-row" style="justify-content:center;">
+                <a href="https://wa.me/967773725655?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%85.%20%D9%84%D8%B7%D9%81%D9%8A%D8%8C%20%D8%AC%D8%B1%D8%A8%D8%AA%20%D8%A3%D8%AF%D8%A7%D8%A9%20%D8%A5%D8%AD%D8%AF%D8%A7%D8%AB%D9%8A%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AA%D9%88%D8%AA%D8%A7%D9%84%20%D8%B3%D8%AA%D9%8A%D8%B4%D9%86%20%D9%88%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D9%86%D8%B8%D8%A7%D9%85%20%D9%85%D8%AE%D8%B5%D8%B5." target="_blank" rel="noopener noreferrer" class="btn btn-gold">💬 اطلب نظاماً مخصصاً عبر واتساب</a>
+                <a href="/newfuture/" class="btn btn-outline">⬅ العودة للموقع الرئيسي</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        © 2026 نيو فيوتشر | م. لطفي علي سالم مؤمن — المعالجة تتم 100% محلياً داخل جهازك دون رفع أي بيانات.
+        • <a href="/newfuture/">الرئيسية</a> • <a href="/newfuture/autocad-ai.html">دليل الأوتوكاد AI</a>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+        let parsedPoints = [];
+        let lastUtmText = '';
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 2200);
+        }
+
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+                document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+                btn.classList.add('active');
+                btn.setAttribute('aria-selected', 'true');
+                document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+            });
+        });
+
+        function loadSample() {
+            document.getElementById('raw-input').value =
+                "1\t285410.25\t1775120.40\t645.12\tBM1\n" +
+                "2\t285432.80\t1775145.10\t645.88\tCL\n" +
+                "3\t285461.40\t1775172.90\t646.30\tCL\n" +
+                "4\t285490.10\t1775158.20\t645.95\tEDGE\n" +
+                "5\t285455.70\t1775118.60\t644.75\tEDGE\n" +
+                "6\t285482.50\t1775195.80\t647.10\tTOP";
+            parseSurvey();
+        }
+
+        function parseSurvey() {
+            const raw = document.getElementById('raw-input').value.trim();
+            const order = document.getElementById('in-order').value;
+            const warn = document.getElementById('warn-box');
+            parsedPoints = [];
+            const seen = new Set();
+            let dupes = 0, skipped = 0;
+
+            if (raw) {
+                raw.split(/\r?\n/).forEach((line, idx) => {
+                    const clean = line.trim();
+                    if (!clean) return;
+                    const parts = clean.split(/[\t,;]+|\s+/).filter(Boolean);
+                    if (parts.length < 3) { skipped++; return; }
+
+                    let id = '', e = NaN, n = NaN, z = 0, d = '';
+                    if (order === 'PENZD') {
+                        id = parts[0]; e = parseFloat(parts[1]); n = parseFloat(parts[2]);
+                        z = parts[3] !== undefined && !isNaN(parseFloat(parts[3])) ? parseFloat(parts[3]) : 0;
+                        d = parts.slice(4).join(' ');
+                    } else if (order === 'PNEZD') {
+                        id = parts[0]; n = parseFloat(parts[1]); e = parseFloat(parts[2]);
+                        z = parts[3] !== undefined && !isNaN(parseFloat(parts[3])) ? parseFloat(parts[3]) : 0;
+                        d = parts.slice(4).join(' ');
+                    } else if (order === 'ENZ') {
+                        id = String(idx + 1); e = parseFloat(parts[0]); n = parseFloat(parts[1]);
+                        z = !isNaN(parseFloat(parts[2])) ? parseFloat(parts[2]) : 0;
+                        d = parts.slice(3).join(' ');
+                    } else {
+                        id = String(idx + 1); n = parseFloat(parts[0]); e = parseFloat(parts[1]);
+                        z = !isNaN(parseFloat(parts[2])) ? parseFloat(parts[2]) : 0;
+                        d = parts.slice(3).join(' ');
+                    }
+
+                    if (isNaN(e) || isNaN(n)) { skipped++; return; }
+                    if (seen.has(id)) dupes++;
+                    seen.add(id);
+                    parsedPoints.push({ id, e, n, z, d: d.replace(/,/g, ' ').trim() });
+                });
+            }
+
+            const notes = [];
+            if (dupes) notes.push(`⚠️ تم اكتشاف ${dupes} رقم نقطة مكرر.`);
+            if (skipped) notes.push(`ℹ️ تم تجاوز ${skipped} سطر (عنوان أو غير رقمي).`);
+            warn.textContent = notes.join(' ');
+            warn.classList.toggle('show', notes.length > 0);
+
+            document.getElementById('st-count').textContent = parsedPoints.length;
+            if (parsedPoints.length) {
+                const zs = parsedPoints.map(p => p.z);
+                document.getElementById('st-minz').textContent = Math.min(...zs).toFixed(2);
+                document.getElementById('st-maxz').textContent = Math.max(...zs).toFixed(2);
+            } else {
+                document.getElementById('st-minz').textContent = '—';
+                document.getElementById('st-maxz').textContent = '—';
+            }
+            renderPlot();
+        }
+
+        function escXml(s) {
+            return String(s).replace(/[<>&"']/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;', "'": '&#39;' }[c]));
+        }
+
+        function renderPlot() {
+            const svg = document.getElementById('plot-svg');
+            if (!parsedPoints.length) {
+                svg.innerHTML = '<text x="210" y="135" fill="#64748B" text-anchor="middle" font-size="13" font-family="Cairo">الصق نقاطك أو اضغط «بيانات تجريبية» للمعاينة</text>';
+                return;
+            }
+            const W = 420, H = 260, PAD = 28;
+            const es = parsedPoints.map(p => p.e), ns = parsedPoints.map(p => p.n);
+            const minE = Math.min(...es), maxE = Math.max(...es);
+            const minN = Math.min(...ns), maxN = Math.max(...ns);
+            const spanE = Math.max(maxE - minE, 1e-6), spanN = Math.max(maxN - minN, 1e-6);
+            const scale = Math.min((W - PAD * 2) / spanE, (H - PAD * 2) / spanN);
+            const offX = (W - spanE * scale) / 2, offY = (H - spanN * scale) / 2;
+
+            let out = '<rect x="0" y="0" width="420" height="260" fill="#020814"/>';
+            for (let g = 1; g < 6; g++) {
+                out += `<line x1="${(W/6)*g}" y1="0" x2="${(W/6)*g}" y2="${H}" stroke="rgba(0,229,255,0.08)"/>`;
+                out += `<line x1="0" y1="${(H/6)*g}" x2="${W}" y2="${(H/6)*g}" stroke="rgba(0,229,255,0.08)"/>`;
+            }
+            const showLabels = parsedPoints.length <= 60;
+            parsedPoints.forEach(p => {
+                const x = offX + (p.e - minE) * scale;
+                const y = H - (offY + (p.n - minN) * scale);
+                out += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="#00E5FF" stroke="#040B1A" stroke-width="1"/>`;
+                if (showLabels) {
+                    out += `<text x="${(x + 6).toFixed(1)}" y="${(y - 5).toFixed(1)}" fill="#E5B842" font-size="10" font-family="monospace">${escXml(p.id)}</text>`;
+                }
+            });
+            svg.innerHTML = out;
+        }
+
+        function buildCSV() {
+            const fmt = document.getElementById('out-order').value;
+            return parsedPoints.map(p => {
+                if (fmt === 'PNEZD') return `${p.id},${p.n.toFixed(3)},${p.e.toFixed(3)},${p.z.toFixed(3)},${p.d}`;
+                if (fmt === 'PENZ') return `${p.id},${p.e.toFixed(3)},${p.n.toFixed(3)},${p.z.toFixed(3)}`;
+                if (fmt === 'PNEZ') return `${p.id},${p.n.toFixed(3)},${p.e.toFixed(3)},${p.z.toFixed(3)}`;
+                return `${p.id},${p.e.toFixed(3)},${p.n.toFixed(3)},${p.z.toFixed(3)},${p.d}`;
+            }).join('\n');
+        }
+
+        function downloadFile(content, filename, mime) {
+            const blob = new Blob([content], { type: mime });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url; a.download = filename;
+            document.body.appendChild(a); a.click(); a.remove();
+            URL.revokeObjectURL(url);
+        }
+
+        function downloadCSV() {
+            parseSurvey();
+            if (!parsedPoints.length) return showToast('⚠️ الصق نقاطاً صالحة أولاً');
+            downloadFile(buildCSV() + '\n', 'newfuture-survey-points.csv', 'text/csv;charset=utf-8');
+            showToast('✅ تم تحميل ملف CSV بنجاح');
+            if (typeof window.gtag === 'function') window.gtag('event', 'tool_download_csv', { points_count: parsedPoints.length });
+        }
+
+        function downloadSCR() {
+            parseSurvey();
+            if (!parsedPoints.length) return showToast('⚠️ الصق نقاطاً صالحة أولاً');
+            const h = Math.max(0.1, parseFloat(document.getElementById('scr-height').value) || 1.5);
+            const lines = ['-OSNAP NONE', 'PDMODE 34', 'PDSIZE 1'];
+            parsedPoints.forEach(p => {
+                const x = p.e.toFixed(3), y = p.n.toFixed(3), z = p.z.toFixed(3);
+                lines.push(`POINT ${x},${y},${z}`);
+                const label = p.d ? `${p.id} (${p.d})` : `${p.id}`;
+                lines.push(`-TEXT ${(p.e + h * 0.4).toFixed(3)},${(p.n + h * 0.4).toFixed(3)} ${h} 0 ${label}`);
+            });
+            lines.push('ZOOM E', '');
+            downloadFile(lines.join('\n'), 'newfuture-points.scr', 'text/plain;charset=utf-8');
+            showToast('✅ تم تحميل سكريبت AutoCAD (.scr)');
+            if (typeof window.gtag === 'function') window.gtag('event', 'tool_download_scr', { points_count: parsedPoints.length });
+        }
+
+        function copyOutputCSV() {
+            parseSurvey();
+            if (!parsedPoints.length) return showToast('⚠️ الصق نقاطاً صالحة أولاً');
+            const txt = buildCSV();
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(txt).then(() => showToast('✅ تم نسخ CSV'));
+            } else {
+                const ta = document.createElement('textarea');
+                ta.value = txt; document.body.appendChild(ta); ta.select();
+                document.execCommand('copy'); ta.remove();
+                showToast('✅ تم نسخ CSV');
+            }
+        }
+
+        document.getElementById('raw-input').addEventListener('input', parseSurvey);
+        document.getElementById('in-order').addEventListener('change', parseSurvey);
+
+        /* Pure WGS84 Transverse Mercator Math (Zero External Libraries) */
+        const WGS_A = 6378137.0, WGS_F = 1 / 298.257223563;
+        const WGS_E2 = WGS_F * (2 - WGS_F);
+        const WGS_K0 = 0.9996;
+
+        function utmToLatLon(easting, northing, zone, isNorth) {
+            const x = easting - 500000.0;
+            const y = isNorth ? northing : northing - 10000000.0;
+            const e1 = (1 - Math.sqrt(1 - WGS_E2)) / (1 + Math.sqrt(1 - WGS_E2));
+            const M = y / WGS_K0;
+            const mu = M / (WGS_A * (1 - WGS_E2 / 4 - 3 * WGS_E2 * WGS_E2 / 64 - 5 * Math.pow(WGS_E2, 3) / 256));
+            const phi1 = mu + (3 * e1 / 2 - 27 * Math.pow(e1, 3) / 32) * Math.sin(2 * mu)
+                + (21 * e1 * e1 / 16 - 55 * Math.pow(e1, 4) / 32) * Math.sin(4 * mu)
+                + (151 * Math.pow(e1, 3) / 96) * Math.sin(6 * mu);
+            const ep2 = WGS_E2 / (1 - WGS_E2);
+            const C1 = ep2 * Math.pow(Math.cos(phi1), 2);
+            const T1 = Math.pow(Math.tan(phi1), 2);
+            const N1 = WGS_A / Math.sqrt(1 - WGS_E2 * Math.pow(Math.sin(phi1), 2));
+            const R1 = WGS_A * (1 - WGS_E2) / Math.pow(1 - WGS_E2 * Math.pow(Math.sin(phi1), 2), 1.5);
+            const D = x / (N1 * WGS_K0);
+            const lat = phi1 - (N1 * Math.tan(phi1) / R1) * (D * D / 2 - (5 + 3 * T1 + 10 * C1 - 4 * C1 * C1 - 9 * ep2) * Math.pow(D, 4) / 24 + (61 + 90 * T1 + 298 * C1 + 45 * T1 * T1 - 252 * ep2 - 3 * C1 * C1) * Math.pow(D, 6) / 720);
+            const lon0 = ((zone - 1) * 6 - 180 + 3) * Math.PI / 180;
+            const lon = lon0 + (D - (1 + 2 * T1 + C1) * Math.pow(D, 3) / 6 + (5 - 2 * C1 + 28 * T1 - 3 * C1 * C1 + 8 * ep2 + 24 * T1 * T1) * Math.pow(D, 5) / 120) / Math.cos(phi1);
+            return { lat: lat * 180 / Math.PI, lon: lon * 180 / Math.PI };
+        }
+
+        function latLonToUtm(latDeg, lonDeg) {
+            const zone = Math.floor((lonDeg + 180) / 6) + 1;
+            const lat = latDeg * Math.PI / 180, lon = lonDeg * Math.PI / 180;
+            const lon0 = ((zone - 1) * 6 - 180 + 3) * Math.PI / 180;
+            const ep2 = WGS_E2 / (1 - WGS_E2);
+            const N = WGS_A / Math.sqrt(1 - WGS_E2 * Math.pow(Math.sin(lat), 2));
+            const T = Math.pow(Math.tan(lat), 2);
+            const C = ep2 * Math.pow(Math.cos(lat), 2);
+            const A = Math.cos(lat) * (lon - lon0);
+            const M = WGS_A * ((1 - WGS_E2 / 4 - 3 * WGS_E2 * WGS_E2 / 64 - 5 * Math.pow(WGS_E2, 3) / 256) * lat
+                - (3 * WGS_E2 / 8 + 3 * WGS_E2 * WGS_E2 / 32 + 45 * Math.pow(WGS_E2, 3) / 1024) * Math.sin(2 * lat)
+                + (15 * WGS_E2 * WGS_E2 / 256 + 45 * Math.pow(WGS_E2, 3) / 1024) * Math.sin(4 * lat)
+                - (35 * Math.pow(WGS_E2, 3) / 3072) * Math.sin(6 * lat));
+            const easting = WGS_K0 * N * (A + (1 - T + C) * Math.pow(A, 3) / 6 + (5 - 18 * T + T * T + 72 * C - 58 * ep2) * Math.pow(A, 5) / 120) + 500000.0;
+            let northing = WGS_K0 * (M + N * Math.tan(lat) * (A * A / 2 + (5 - T + 9 * C + 4 * C * C) * Math.pow(A, 4) / 24 + (61 - 58 * T + T * T + 600 * C - 330 * ep2) * Math.pow(A, 6) / 720));
+            const hemi = latDeg >= 0 ? 'N' : 'S';
+            if (latDeg < 0) northing += 10000000.0;
+            return { easting, northing, zone, hemi };
+        }
+
+        function toggleConvMode() {
+            const m = document.getElementById('conv-mode').value;
+            document.getElementById('inputs-utm2ll').style.display = m === 'utm2ll' ? '' : 'none';
+            document.getElementById('inputs-ll2utm').style.display = m === 'll2utm' ? '' : 'none';
+        }
+
+        function convertCoords() {
+            const mode = document.getElementById('conv-mode').value;
+            const res = document.getElementById('utm-result');
+            const gmaps = document.getElementById('gmaps-link');
+            if (mode === 'utm2ll') {
+                const e = parseFloat(document.getElementById('in-easting').value);
+                const n = parseFloat(document.getElementById('in-northing').value);
+                const zone = parseInt(document.getElementById('utm-zone').value, 10);
+                const isNorth = document.getElementById('utm-hemi').value === 'N';
+                if (isNaN(e) || isNaN(n)) return showToast('⚠️ أدخل Easting وNorthing صحيحين');
+                const out = utmToLatLon(e, n, zone, isNorth);
+                lastUtmText = `${out.lat.toFixed(6)}, ${out.lon.toFixed(6)}`;
+                res.innerHTML = `✅ النتيجة (WGS84):<br>خط العرض Lat: <code>${out.lat.toFixed(6)}</code> &nbsp;|&nbsp; خط الطول Lon: <code>${out.lon.toFixed(6)}</code>`;
+                gmaps.href = `https://www.google.com/maps?q=${out.lat.toFixed(6)},${out.lon.toFixed(6)}`;
+                gmaps.style.display = 'inline-flex';
+            } else {
+                const lat = parseFloat(document.getElementById('in-lat').value);
+                const lon = parseFloat(document.getElementById('in-lon').value);
+                if (isNaN(lat) || isNaN(lon)) return showToast('⚠️ أدخل Lat وLon صحيحين');
+                const out = latLonToUtm(lat, lon);
+                lastUtmText = `Zone ${out.zone}${out.hemi} | E=${out.easting.toFixed(3)}, N=${out.northing.toFixed(3)}`;
+                res.innerHTML = `✅ النتيجة (WGS84):<br>Zone: <code>${out.zone}${out.hemi}</code> &nbsp;|&nbsp; E: <code>${out.easting.toFixed(3)}</code> &nbsp;|&nbsp; N: <code>${out.northing.toFixed(3)}</code>`;
+                gmaps.href = `https://www.google.com/maps?q=${lat.toFixed(6)},${lon.toFixed(6)}`;
+                gmaps.style.display = 'inline-flex';
+            }
+            if (typeof window.gtag === 'function') window.gtag('event', 'tool_utm_convert', { mode });
+        }
+
+        function copyUtmResult() {
+            if (!lastUtmText) return showToast('⚠️ احسب التحويل أولاً');
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(lastUtmText).then(() => showToast('✅ تم نسخ الإحداثيات'));
+            } else {
+                const ta = document.createElement('textarea');
+                ta.value = lastUtmText; document.body.appendChild(ta); ta.select();
+                document.execCommand('copy'); ta.remove();
+                showToast('✅ تم نسخ الإحداثيات');
+            }
+        }
+    </script>
+</body>
+</html>
