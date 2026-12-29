@@ -24,7 +24,7 @@
     },
     {
       "src": "logo.png",
-      "sizes": "2560x2560",
+      "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     }
