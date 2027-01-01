@@ -616,6 +616,88 @@
                 showToast('✅ تم نسخ الإحداثيات');
             }
         }
+
+        function trackEvent(eventName, params) {
+            if (typeof window.gtag === 'function') {
+                window.gtag('event', eventName, params || {});
+            }
+        }
+
+        function captureTrafficSource() {
+            try {
+                const params = new URLSearchParams(window.location.search);
+                const utmSource = params.get('utm_source');
+                const utmMedium = params.get('utm_medium');
+                if (utmSource) {
+                    sessionStorage.setItem('nf_utm_source', utmSource.trim().slice(0, 60));
+                    if (utmMedium) sessionStorage.setItem('nf_utm_medium', utmMedium.trim().slice(0, 60));
+                } else if (!sessionStorage.getItem('nf_utm_source') && document.referrer) {
+                    const refUrl = new URL(document.referrer);
+                    if (refUrl.hostname && refUrl.hostname !== window.location.hostname) {
+                        sessionStorage.setItem('nf_utm_source', refUrl.hostname.replace(/^www\./, ''));
+                    }
+                }
+            } catch (_) { /* ignore storage/URL errors */ }
+        }
+
+        function getTrafficSource() {
+            try {
+                return sessionStorage.getItem('nf_utm_source') || '';
+            } catch (_) {
+                return '';
+            }
+        }
+
+        captureTrafficSource();
+
+        (function initTracking() {
+            const source = getTrafficSource();
+            if (source) {
+                document.querySelectorAll('a[href*="wa.me/967773725655"]').forEach(link => {
+                    try {
+                        const u = new URL(link.href);
+                        const existing = u.searchParams.get('text') || '';
+                        if (!existing.includes('المصدر:')) {
+                            u.searchParams.set('text', `${existing}\n🔹 المصدر: ${source}`.trim());
+                            link.href = u.toString();
+                        }
+                    } catch (_) { /* ignore URL errors */ }
+                });
+            }
+
+            document.addEventListener('click', (e) => {
+                const link = e.target.closest('a[href]');
+                if (!link) return;
+                const href = link.getAttribute('href') || '';
+                const lower = href.toLowerCase();
+
+                if (lower.includes('wa.me/967773725655')) {
+                    trackEvent('whatsapp_lead_click', {
+                        lead_source: 'survey_csv_cta',
+                        link_url: href,
+                        page: 'survey-csv',
+                        utm_source: getTrafficSource() || 'direct'
+                    });
+                    return;
+                }
+
+                let platform = '';
+                if (lower.includes('youtube.com') || lower.includes('youtu.be')) platform = 'youtube';
+                else if (lower.includes('t.me/') || lower.includes('telegram.me')) platform = 'telegram';
+                else if (lower.includes('facebook.com')) platform = 'facebook';
+                else if (lower.includes('instagram.com')) platform = 'instagram';
+                else if (lower.includes('tiktok.com')) platform = 'tiktok';
+                else if (lower.includes('whatsapp.com/channel')) platform = 'whatsapp_channel';
+
+                if (platform) {
+                    trackEvent('social_outbound_click', {
+                        platform: platform,
+                        link_url: href,
+                        page: 'survey-csv'
+                    });
+                }
+            });
+        })();
     </script>
 </body>
 </html>
