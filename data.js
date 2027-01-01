@@ -60,6 +60,19 @@ window.SITE_DATA = {
 
     videos: [
         {
+            id: "vid-autocad-ai-s01",
+            category: "ai",
+            categoryLabel: "المهندس الذكي • Shorts",
+            status: "الأكثر مشاهدة 🔥",
+            duration: "01:46",
+            title: "الرسم في الأوتوكاد بالذكاء الاصطناعي مجاناً! تجربة Google Antigravity",
+            summary: "تجربة عملية سريعة للرسم في الأوتوكاد بالذكاء الاصطناعي مجاناً عبر Google Antigravity — تصفّح الدليل الكامل وأوامر SCR وAutoLISP الجاهزة.",
+            youtubeId: "BqE9hqRvZ1U",
+            youtubeUrl: "https://www.youtube.com/shorts/BqE9hqRvZ1U",
+            guideUrl: "autocad-ai.html",
+            guideLabel: "📖 الدليل"
+        },
+        {
             id: "vid-build-system",
             category: "ai",
             categoryLabel: "المهندس الذكي • أتمتة AI",

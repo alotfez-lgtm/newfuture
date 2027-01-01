@@ -66,7 +66,10 @@ const CASE_STUDIES = {
 /* 1. Render Smart Systems */
 function renderSystems() {
     const container = document.getElementById('systems-container');
-    container.innerHTML = DATA.systems.map((sys, idx) => `
+    const source = getTrafficSource();
+    container.innerHTML = DATA.systems.map((sys, idx) => {
+        const waMsg = source ? `${sys.waMsg}\n🔹 المصدر: ${source}` : sys.waMsg;
+        return `
         <article class="spotlight-card system-card">
             <div>
                 <button type="button" class="media-trigger" onclick="openLightbox('systems', ${idx})" aria-label="تكبير صورة ${sys.title}">
@@ -85,7 +88,7 @@ function renderSystems() {
                         </ul>
                     </div>
                     <div>
-                        <a href="https://wa.me/${DATA.whatsappNumber}?text=${encodeURIComponent(sys.waMsg)}" target="_blank" rel="noopener noreferrer" class="btn ${sys.badgeColor === 'cyan' ? 'btn-cyan' : 'btn-gold'}" style="width:100%;">
+                        <a href="https://wa.me/${DATA.whatsappNumber}?text=${encodeURIComponent(waMsg)}" target="_blank" rel="noopener noreferrer" class="btn ${sys.badgeColor === 'cyan' ? 'btn-cyan' : 'btn-gold'}" style="width:100%;">
                             💬 ${sys.ctaText}
                         </a>
                         ${CASE_STUDIES[sys.id] ? `<button type="button" class="sys-secondary-btn" onclick="openCaseStudy('${sys.id}')">📖 دراسة حالة: المشكلة ← الحل ← النتيجة</button>` : ''}
@@ -93,22 +96,25 @@ function renderSystems() {
                 </div>
             </div>
         </article>
-    `).join('');
+    `;
+    }).join('');
 }
 
 /* 2. Render Channel Videos (With Real YouTube Thumbnails & Popup Player) */
 function renderVideos(filter) {
     const container = document.getElementById('videos-container');
     const list = filter === 'all' ? DATA.videos : DATA.videos.filter(v => v.category === filter);
+    container.classList.toggle('grid-2x2', list.length === 4);
     container.innerHTML = list.map(v => {
         const thumbUrl = v.youtubeId ? `https://i.ytimg.com/vi/${v.youtubeId}/mqdefault.jpg` : '';
         return `
         <article class="video-card">
             <div>
                 ${thumbUrl ? `
-                    <button type="button" class="video-thumb-btn" onclick="openVideoModal('${v.youtubeId}')" aria-label="تشغيل فيديو: ${v.title}">
+                    <button type="button" class="video-thumb-btn" onclick="openVideoModal('${v.youtubeId}', 'thumbnail')" aria-label="تشغيل فيديو: ${v.title}">
                         <img src="${thumbUrl}" alt="${v.title}" width="320" height="180" loading="lazy" decoding="async">
                         <span class="video-play-overlay" aria-hidden="true">▶</span>
+                        ${v.duration ? `<span class="video-duration" dir="ltr">${v.duration}</span>` : ''}
                     </button>` : ''}
                 <div class="vid-meta">
                     <span class="vid-cat">${v.categoryLabel}</span>
@@ -119,8 +125,12 @@ function renderVideos(filter) {
             </div>
             <div style="display:flex;gap:0.6rem;flex-wrap:wrap;margin-top:0.35rem;">
                 ${v.youtubeId
-                    ? `<button type="button" class="btn btn-cyan" style="padding:0.48rem 0.95rem;font-size:0.83rem;flex:1;" onclick="openVideoModal('${v.youtubeId}')">▶️ شاهد هنا</button>`
+                    ? `<button type="button" class="btn btn-cyan" style="padding:0.48rem 0.95rem;font-size:0.83rem;flex:1;" onclick="openVideoModal('${v.youtubeId}', 'watch_button')">▶️ شاهد هنا</button>`
                     : `<a href="${v.youtubeUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-gold" style="padding:0.48rem 0.95rem;font-size:0.83rem;flex:1;">🔔 قريباً — اشترك للتنبيه</a>`
+                }
+                ${v.guideUrl
+                    ? `<a href="${v.guideUrl}" class="btn btn-gold" style="padding:0.48rem 0.85rem;font-size:0.81rem;" onclick="trackEvent('video_guide_click', { video_id: '${v.id}', guide_url: '${v.guideUrl}' })">${v.guideLabel || '📖 الدليل'}</a>`
+                    : ''
                 }
                 <a href="${v.youtubeUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="padding:0.48rem 0.85rem;font-size:0.81rem;">يوتيوب ↗</a>
             </div>
@@ -391,7 +401,15 @@ function closeLightbox() {
 }
 
 /* 7. Video Modal & Smart WhatsApp Wizard Modal */
-function openVideoModal(ytId) {
+function openVideoModal(ytId, trigger) {
+    const video = DATA.videos.find(v => v.youtubeId === ytId);
+    trackEvent('video_play', {
+        video_id: video ? video.id : ytId,
+        youtube_id: ytId,
+        video_title: video ? video.title : ytId,
+        video_category: video ? video.category : 'unknown',
+        play_trigger: trigger || 'modal'
+    });
     document.getElementById('yt-iframe').src = `https://www.youtube.com/embed/${ytId}?autoplay=1&rel=0`;
     document.getElementById('video-modal').classList.add('open');
     document.body.style.overflow = 'hidden';
@@ -701,24 +719,47 @@ const revealObserver = new IntersectionObserver((entries) => {
 document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
 let countersRan = false;
-if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    new IntersectionObserver((entries) => {
+const statsBarEl = document.querySelector('.stats-bar');
+if (statsBarEl && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    new IntersectionObserver((entries, observer) => {
         if (entries[0].isIntersecting && !countersRan) {
             countersRan = true;
+            observer.disconnect();
+            const DURATION = 600;
+            const startTime = performance.now();
             document.querySelectorAll('.counter').forEach(el => {
-                const target = +el.dataset.target;
+                const target = Number(el.dataset.target);
+                if (!Number.isFinite(target) || target <= 0) return;
                 const prefix = el.dataset.prefix || '';
                 const suffix = el.dataset.suffix || '';
-                let cur = 0;
-                const step = Math.max(1, Math.ceil(target / 40));
-                const timer = setInterval(() => {
-                    cur += step;
-                    if (cur >= target) { cur = target; clearInterval(timer); }
-                    el.textContent = `${prefix}${cur}${suffix}`;
-                }, 24);
+                const finalText = `${prefix}${target}${suffix}`;
+                el.setAttribute('aria-label', finalText);
+
+                let finished = false;
+                const finalize = () => {
+                    if (finished) return;
+                    finished = true;
+                    el.textContent = finalText;
+                };
+
+                function tick(now) {
+                    if (finished) return;
+                    const progress = Math.min(1, (now - startTime) / DURATION);
+                    const eased = 1 - Math.pow(1 - progress, 3);
+                    const val = Math.round(target * eased);
+                    el.textContent = `${prefix}${val}${suffix}`;
+                    if (progress < 1) {
+                        requestAnimationFrame(tick);
+                    } else {
+                        finalize();
+                    }
+                }
+
+                requestAnimationFrame(tick);
+                setTimeout(finalize, DURATION + 120);
             });
         }
-    }, { threshold: 0.35 }).observe(document.querySelector('.stats-bar'));
+    }, { threshold: 0.35 }).observe(statsBarEl);
 }
 
 function showToast(msg) {
